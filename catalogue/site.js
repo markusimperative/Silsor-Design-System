@@ -248,8 +248,10 @@
     tokens: ['<html lang="en" data-tone="dark" data-accent="violet">', '<!-- Apply these attributes to your existing html element. -->'],
     start: [
       '<link rel="stylesheet" href="ui/foundations.css">',
-      ...['controls','segmented','panels','collection'].map(name => '<link rel="stylesheet" href="ui/' + name + '.css">'),
-      ...['input','segmented','panels','collection'].map(name => '<script defer src="ui/' + name + '.js"></script>')
+      ...['controls','segmented','panels','collection','surfaces','selection','reader','frame']
+        .map(name => '<link rel="stylesheet" href="ui/' + name + '.css">'),
+      ...['input','segmented','panels','collection','surfaces','selection','reader','frame']
+        .map(name => '<script defer src="ui/' + name + '.js"></script>')
     ]
   };
   function selectIcon(button) {

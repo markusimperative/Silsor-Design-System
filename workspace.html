@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-tone="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field journal · Silsor Design System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ui/foundations.css">
+  <link rel="stylesheet" href="ui/controls.css">
+  <link rel="stylesheet" href="ui/segmented.css">
+  <link rel="stylesheet" href="ui/panels.css">
+  <link rel="stylesheet" href="ui/collection.css">
+  <link rel="stylesheet" href="ui/surfaces.css">
+  <link rel="stylesheet" href="ui/selection.css">
+  <link rel="stylesheet" href="ui/reader.css">
+  <link rel="stylesheet" href="ui/frame.css">
+  <link rel="stylesheet" href="catalogue/workspace.css">
+  <script defer src="ui/input.js"></script>
+  <script defer src="ui/segmented.js"></script>
+  <script defer src="ui/panels.js"></script>
+  <script defer src="ui/collection.js"></script>
+  <script defer src="ui/surfaces.js"></script>
+  <script defer src="ui/selection.js"></script>
+  <script defer src="ui/reader.js"></script>
+  <script defer src="ui/frame.js"></script>
+  <script defer src="catalogue/workspace.js"></script>
+</head>
+<body>
+  <main class="ss-frame" aria-label="Field journal example">
+    <header class="ss-appbar">
+      <a href="index.html#workspace" aria-label="Back to catalogue" title="Back to catalogue"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Catalogue</span></a>
+      <h1>Field journal</h1>
+      <div class="find" role="search">
+        <button type="button" class="ss-button" data-style="icon" id="find" title="Find in journal" aria-label="Find in journal" aria-expanded="false" aria-controls="search"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Zm-2 4.5 6 6"/></svg></button>
+        <div id="search" inert>
+          <input type="search" placeholder="Find in journal" aria-label="Find in journal" autocomplete="off">
+          <output id="resultCount" aria-live="polite"></output>
+          <button type="button" class="ss-button" data-style="icon" id="previous" title="Previous result" aria-label="Previous result" disabled><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          <button type="button" class="ss-button" data-style="icon" id="next" title="Next result" aria-label="Next result" disabled><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button type="button" class="ss-button" data-style="icon" id="endFind" title="Close search" aria-label="Close search" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+      </div>
+      <button class="ss-button" type="button" aria-label="Options" aria-controls="options" aria-expanded="false" data-ss-toggle><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Options</span></button>
+      <div class="ss-popover" id="options" role="dialog" aria-label="Options" hidden>
+        <div class="ss-stack" id="menu">
+          <section data-ss-view="home">
+            <button type="button" class="ss-button" data-style="quiet" data-ss-next="display"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Appearance<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button type="button" class="ss-button" data-style="quiet" data-ss-next="keys"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h13v3m-6-3v14m-3 0h6m0-7h7m-3-3v8q0 2 3 2"/></svg>Shortcuts<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button type="button" class="ss-button" data-style="quiet" data-ss-compact-toggle aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 9v11"/></svg>Compact ribbon<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></button>
+            <a class="ss-button" data-style="quiet" href="index.html#workspace"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Back to catalogue</a>
+          </section>
+          <section data-ss-view="display" hidden>
+            <button type="button" class="ss-button" data-style="quiet" data-ss-back><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Appearance</button>
+            <div class="ss-segmented" role="group" aria-label="Theme" id="theme"><button type="button" aria-pressed="false">Light</button><button type="button" aria-pressed="false">Dark</button><button type="button" aria-pressed="true">System</button></div>
+            <label>Controls<select class="ss-input" id="interaction"><option value="auto">Automatic</option><option value="desktop">Mouse and keyboard</option><option value="touch">Touch</option></select></label>
+            <label class="line">Reduce motion <input class="ss-switch" type="checkbox" role="switch" id="reduce"></label>
+          </section>
+          <section data-ss-view="keys" hidden>
+            <button type="button" class="ss-button" data-style="quiet" data-ss-back><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Shortcuts</button>
+            <dl>
+              <dt>Find</dt><dd>Ctrl / ⌘ F</dd>
+              <dt>Next result</dt><dd>Enter</dd>
+              <dt>Previous result</dt><dd>Shift Enter</dd>
+              <dt>Move pages</dt><dd>Alt ↑ ↓</dd>
+              <dt>Range</dt><dd>Shift click</dd>
+              <dt>Toggle page</dt><dd>Ctrl / ⌘ click</dd>
+              <dt>Zoom</dt><dd>Ctrl wheel</dd>
+              <dt>Compact ribbon</dt><dd>Ctrl F1</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </header>
+    <div class="ss-ribbon" aria-label="Journal tools" role="group">
+      <div class="ss-segmented" data-ss-tools role="group" aria-label="Tool group">
+        <button type="button" aria-controls="tools-0" aria-pressed="true"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h13v3m-6-3v14m-3 0h6m0-7h7m-3-3v8q0 2 3 2"/></svg><span>Text</span></button>
+        <button type="button" aria-controls="tools-1" aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M10 10v10"/></svg><span>Layout</span></button>
+        <button type="button" aria-controls="tools-2" aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM9 21h6m-3-4v4"/></svg><span>View</span></button>
+      </div>
+      <div class="ss-toolstage">
+        <div class="ss-toolset" role="group" aria-label="Text tools" id="tools-0">
+          <select class="ss-input" id="font" aria-label="Body typeface"><option value="serif">Georgia</option><option value="sans">Segoe UI</option></select>
+          <div class="size-control">
+            <button type="button" class="ss-button" data-style="icon" id="smaller" title="Smaller text" aria-label="Smaller text" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <output id="pointSize" aria-label="Body text size">16</output>
+            <button type="button" class="ss-button" data-style="icon" id="larger" title="Larger text" aria-label="Larger text" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+          <span class="division"></span>
+          <div class="ss-segmented" id="align" role="group" aria-label="Body alignment">
+            <button type="button" aria-pressed="true" aria-label="Align left" title="Align left"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h15M4 20h9"/></svg></button>
+            <button type="button" aria-pressed="false" aria-label="Align center" title="Align center"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 10h10M4 15h16M8 20h8"/></svg></button>
+            <button type="button" aria-pressed="false" aria-label="Align right" title="Align right"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M10 10h10M5 15h15M11 20h9"/></svg></button>
+          </div>
+          <span class="division"></span>
+          <button type="button" class="ss-button" data-style="icon" id="resetText" title="Reset text style" aria-label="Reset text style" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+        </div>
+        <div class="ss-toolset" role="group" aria-label="Layout tools" id="tools-1" hidden>
+          <span class="tool-label">Margins</span>
+          <div class="ss-segmented" role="group" aria-label="Margins" id="margins"><button type="button" aria-pressed="false">Narrow</button><button type="button" aria-pressed="true">Normal</button><button type="button" aria-pressed="false">Wide</button></div>
+          <span class="division"></span>
+          <button type="button" class="ss-button" data-style="quiet" id="guides" aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 7v5m4-5v3m4-3v5m3-5v3"/></svg>Guides</button>
+        </div>
+        <div class="ss-toolset" role="group" aria-label="View tools" id="tools-2" hidden>
+          <button type="button" class="ss-button" data-style="quiet" data-scale="1">100%</button>
+          <button type="button" class="ss-button" data-style="quiet" data-fit><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M8 9h8v6H8z"/></svg>Fit width</button>
+          <button type="button" class="ss-button" data-style="quiet" data-ss-compact-toggle aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 9v11"/></svg>Compact</button>
+        </div>
+      </div>
+      <div class="ss-persistent">
+        <button type="button" class="ss-button" data-style="quiet" data-ss-toggle aria-label="Pages" aria-controls="pages" aria-expanded="true"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13v14H7zM16 4V3H4v14h1m5-6h7m-7 4h4"/></svg><span>Pages</span></button>
+        <button type="button" class="ss-button" data-style="quiet" data-ss-toggle aria-label="Edit" aria-controls="edit" aria-expanded="true"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6 5 14l-1 6 6-1 10-10-5-5-2 2 5 5M14 20h6"/></svg><span>Edit</span></button>
+      </div>
+    </div>
+    <div class="ss-frame-body">
+      <aside class="ss-panel" id="pages" aria-label="Pages" data-side="left">
+        <div class="line"><strong>Pages</strong><button class="ss-button" data-style="quiet" type="button" id="picking" aria-pressed="false">Select</button></div>
+        <input type="search" class="ss-input" id="filter" placeholder="Filter pages" aria-label="Filter pages by title" autocomplete="off">
+        <p id="empty" hidden>No matching pages</p>
+        <div id="order" class="ss-collection" role="group" data-list aria-label="Select and reorder pages"></div>
+        <div class="line row-actions">
+          <span id="selected" role="status">1 selected</span>
+          <button type="button" class="ss-button" data-style="icon" id="up" title="Move up" aria-label="Move up" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          <button type="button" class="ss-button" data-style="icon" id="down" title="Move down" aria-label="Move down" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </aside>
+      <section id="reading" class="ss-stage ss-reader" role="region" aria-label="Journal pages" tabindex="0">
+        <div data-ss-content></div>
+      </section>
+      <aside class="ss-panel" id="edit" data-side="right" data-ss-adaptive aria-label="Page appearance">
+        <div>
+          <div class="line"><strong>Appearance</strong><button type="button" class="ss-button" data-style="icon" id="resetPage" title="Reset appearance" aria-label="Reset appearance" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
+          <div id="paperStyle">
+            <label>Paper</label>
+            <div class="ss-segmented" role="group" aria-label="Paper colour" id="paper"><button type="button" aria-pressed="true">Ivory</button><button type="button" aria-pressed="false">White</button></div>
+            <label class="line">Illustrations<input type="checkbox" role="switch" class="ss-switch" id="art" checked></label>
+          </div>
+          <details id="more">
+            <summary>Image settings<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <label class="line" for="corners">Corners<output id="radius">0 px</output></label>
+            <input id="corners" class="ss-range" type="range" min="0" max="60" value="0">
+            <label class="line" for="opacity">Opacity<output id="strength">100%</output></label>
+            <input id="opacity" class="ss-range" type="range" min="20" max="100" value="100">
+          </details>
+        </div>
+      </aside>
+    </div>
+    <footer class="ss-status">
+      <div class="ss-island">
+        <span id="current">Page 1 of 4</span>
+        <span class="division"></span>
+        <span id="words"></span>
+      </div>
+      <div class="ss-island">
+        <button type="button" class="ss-button" data-style="icon" id="preview" title="Preview page" aria-label="Preview page" aria-haspopup="dialog"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12 12 27 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button>
+        <button type="button" id="zoom" class="ss-button" data-style="quiet" data-ss-toggle aria-controls="scale" aria-expanded="false" aria-label="Zoom"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Zm-2 4.5 6 6"/></svg><span>100%</span><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <div class="ss-popover" role="dialog" aria-label="Zoom" id="scale" hidden>
+          <div class="line">
+            <button type="button" class="ss-button" data-style="icon" id="less" title="Zoom out" aria-label="Zoom out" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <input type="range" class="ss-range" id="factor" aria-label="Zoom percentage" min="10" max="400" value="100">
+            <button type="button" class="ss-button" data-style="icon" id="plus" title="Zoom in" aria-label="Zoom in" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+          <div class="presets">
+            <button class="ss-button" type="button" data-scale="0.5">50%</button>
+            <button class="ss-button" type="button" data-scale="0.75">75%</button>
+            <button class="ss-button" type="button" data-scale="0.9">90%</button>
+            <button class="ss-button" type="button" data-scale="1">100%</button>
+            <button class="ss-button" type="button" data-scale="1.25">125%</button>
+            <button class="ss-button" type="button" data-scale="1.5">150%</button>
+          </div>
+        </div>
+        <button type="button" class="ss-button" data-style="icon" id="fit" title="Fit width" aria-label="Fit width" data-fit><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M8 9h8v6H8z"/></svg></button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="proof" class="ss-modal" aria-labelledby="previewTitle">
+    <div class="line"><strong id="previewTitle">Page preview</strong><button class="ss-button" type="button" data-ss-close autofocus>Done</button></div>
+    <div data-ss-destination></div>
+  </dialog>
+  <template id="row">
+    <div>
+      <button type="button" data-ss-item class="ss-action"><span class="thumb" aria-hidden="true"></span><span class="page-label"></span></button>
+      <button type="button" data-ss-grip class="ss-action" title="Drag to reorder"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.1M15 6h.1M9 12h.1M15 12h.1M9 18h.1M15 18h.1"/></svg></button>
+    </div>
+  </template>
+  <noscript>Enable JavaScript to explore the workspace.</noscript>
+</body>
+</html>

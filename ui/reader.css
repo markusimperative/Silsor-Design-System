@@ -1,0 +1,47 @@
+/* The host fixes the viewport height. Only the paper stack scales. */
+.ss-reader {
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ss-page);
+}
+.ss-reader:is(:hover, :focus-within, [data-ss-scrolling]) {
+  scrollbar-color: var(--ss-action) transparent;
+}
+.ss-reader:focus-visible { outline: 2px solid var(--ss-ring); outline-offset: -2px; }
+.ss-reader-track {
+  position: relative;
+  overflow: clip;
+  box-sizing: border-box;
+  min-width: 100%;
+  padding: var(--ss-reader-gutter, 16px);
+}
+.ss-reader [data-ss-content] {
+  box-sizing: border-box;
+  width: var(--ss-page-width, 410px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ss-page-gap, 16px);
+  transform-origin: 0 0;
+}
+.ss-reader-track > [data-ss-content] { position: absolute; margin: 0; }
+.ss-reader ::highlight(ss-matches) {
+  color: var(--ss-protected-ink);
+  background-color: var(--ss-protected);
+}
+.ss-reader ::highlight(ss-result) {
+  color: var(--ss-on-action);
+  background-color: var(--ss-action);
+  text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .ss-reader { scrollbar-color: auto; }
+  .ss-reader ::highlight(ss-matches) { color: CanvasText; background-color: Canvas; text-decoration: underline; }
+  .ss-reader ::highlight(ss-result) { color: HighlightText; background-color: Highlight; }
+}

@@ -1,0 +1,88 @@
+/* A vertical list owns the scroll position and insertion marker. */
+:where([data-ss-selection]) {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+}
+:where([data-ss-selection] > [data-key]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--ss-title);
+  border-radius: var(--ss-radius);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: color var(--ss-feedback), background-color var(--ss-feedback), box-shadow var(--ss-feedback);
+}
+[data-ss-selection] > [data-key]:hover { background-color: var(--ss-soft); }
+[data-ss-selection] > [data-ss-selected] {
+  background-color: var(--ss-quiet);
+  color: var(--ss-accent-ink);
+  box-shadow: inset 0 0 0 1px var(--ss-accent-border);
+}
+[data-ss-selection] > [data-ss-moving] {
+  background-color: var(--ss-accent);
+  box-shadow: inset 0 0 0 1px var(--ss-action);
+}
+:where([data-ss-item], [data-ss-grip]) {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+  min-height: var(--ss-target);
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  padding: 6px 8px;
+  font: var(--ss-weight-medium) var(--ss-text-control)/var(--ss-leading-control) var(--ss-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+:where([data-ss-item]) {
+  cursor: pointer;
+  text-align: start;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+:where([data-ss-grip]) {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+[data-ss-moving] [data-ss-grip] { cursor: grabbing; }
+:is([data-ss-item],[data-ss-grip]):focus-visible {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: -3px;
+}
+[data-ss-selection]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset: 0 2px auto;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  background: var(--ss-action);
+  translate: 0 var(--ss-insert-at, 0px);
+  transition: opacity var(--ss-feedback), translate 0s var(--ss-feedback);
+}
+[data-ss-selection][data-ss-preview]::after {
+  opacity: 1;
+  transition: opacity var(--ss-feedback), translate var(--ss-feedback) var(--ss-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ss-selection]::after { transition: none; }
+}
+@media (forced-colors: active) {
+  [data-ss-selection] > [data-ss-selected] { outline: 1px solid Highlight; outline-offset: -1px; }
+  [data-ss-selection]::after { background-color: Highlight; forced-color-adjust: none; }
+}

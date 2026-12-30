@@ -279,6 +279,15 @@ window.addEventListener('DOMContentLoaded', async () => {
   });
 
   delete document.documentElement.dataset.motion;
+  for (const name of ['Frame','Surfaces','Selection','Reader']) {
+    const run = window['test' + name];
+    try {
+      if (!run) throw new Error('Missing test script');
+      await run({check, expect, fixture, frame, settle});
+    } catch (error) {
+      await check(name + ' checks loaded', () => { throw error; });
+    }
+  }
   fixture.remove();
   get('#status').textContent = (results.children.length - failed) + ' of ' + results.children.length + ' passed';
   document.body.dataset.result = failed ? 'fail' : 'pass';

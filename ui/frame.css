@@ -1,0 +1,146 @@
+/* Place the frame inside a height-constrained container. Only the stage scrolls. */
+.ss-frame {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+  overflow: hidden;
+  color: var(--ss-title);
+  background: var(--ss-page);
+  font: var(--ss-text-body)/var(--ss-leading-body) var(--ss-font);
+  --ss-inset: 16px;
+  --ss-ribbon-size: 76px;
+  --ss-overlay: 0;
+  container: ss-workspace / inline-size;
+}
+.ss-frame *, .ss-frame { box-sizing: border-box; }
+.ss-frame [hidden] { display: none !important; }
+.ss-frame[data-ss-compact] { --ss-ribbon-size: 52px; }
+.ss-appbar, .ss-ribbon, .ss-status, .ss-island, .ss-persistent, .ss-toolset {
+  display: flex;
+  align-items: center;
+  gap: var(--ss-gap);
+}
+.ss-appbar {
+  background: var(--ss-bar);
+  padding: 10px var(--ss-inset);
+  border-bottom: 1px solid var(--ss-line);
+  min-width: 0;
+  z-index: 4;
+}
+.ss-ribbon {
+  height: var(--ss-ribbon-size);
+  width: min(1140px, 100% - var(--ss-inset) * 2);
+  margin: 14px auto 10px;
+  padding: 6px 10px;
+  border-radius: var(--ss-radius-panel);
+  border: 1px solid var(--ss-line);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-panel);
+  transition: height var(--ss-preview) var(--ss-ease);
+  z-index: 3;
+}
+.ss-ribbon > [data-ss-tools], .ss-persistent { flex: none; }
+.ss-toolstage {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  isolation: isolate;
+  overflow: clip;
+}
+.ss-toolset {
+  min-width: 0;
+  height: 100%;
+  justify-content: safe center;
+  padding-inline: var(--ss-space-1);
+  grid-area: 1 / 1;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  opacity: 0;
+  translate: var(--ss-offset, 0) 0;
+  transition: opacity var(--ss-feedback) var(--ss-enter), translate var(--ss-slide) var(--ss-ease);
+}
+.ss-toolset:is(:hover, :focus-within) { scrollbar-color: var(--ss-action) transparent; }
+.ss-toolset[data-ss-current] { opacity: 1; translate: 0 0; z-index: 1; }
+.ss-toolset > * { flex: none; }
+.ss-toolset :focus-visible { outline-offset: -2px; }
+.ss-toolstage::before, .ss-toolstage::after {
+  content: "";
+  grid-area: 1 / 1;
+  height: min(65%, 42px);
+  width: 1px;
+  background: var(--ss-line);
+  z-index: 2;
+  pointer-events: none;
+}
+.ss-toolstage::after { justify-self: end; }
+.ss-frame-body {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--ss-panel-width) minmax(0, 1fr) var(--ss-panel-width);
+  grid-template-rows: minmax(0, 1fr);
+  margin: 0 var(--ss-inset);
+  min-width: 0;
+  min-height: 0;
+}
+.ss-stage { grid-area: 1 / 2; min-width: 0; min-height: 0; }
+.ss-frame-body > .ss-panel {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  --ss-panel-max: 100%;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ss-frame-body > .ss-panel[data-side="right"] { grid-column: 3; justify-self: end; }
+.ss-status {
+  min-width: 0;
+  justify-content: space-between;
+  padding: 7px var(--ss-inset) 12px;
+}
+.ss-island {
+  justify-content: center;
+  width: var(--ss-panel-width);
+  height: 42px;
+  border: 1px solid transparent;
+  border-radius: var(--ss-radius-panel);
+  font-size: var(--ss-text-control);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ss-feedback), border-color var(--ss-feedback), box-shadow var(--ss-feedback);
+}
+.ss-island:is(:hover, :focus-within, :has([aria-expanded=true])) {
+  background: var(--ss-surface);
+  border-color: var(--ss-line);
+  box-shadow: var(--ss-shadow-panel);
+}
+
+@container ss-workspace (max-width: 920px) {
+  .ss-frame-body { --ss-overlay: 1; grid-template-columns: 1fr; }
+  .ss-frame-body > .ss-panel[data-side="right"], .ss-stage { grid-area: 1 / 1; }
+}
+@container ss-workspace (max-width: 740px) {
+  .ss-ribbon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 38px minmax(0, 1fr);
+    gap: 4px;
+    height: calc(var(--ss-ribbon-size) + 42px);
+    padding: 6px;
+    margin-block: 8px;
+  }
+  .ss-toolstage { grid-area: 2 / 1 / 3 / -1; }
+  .ss-toolstage::before, .ss-toolstage::after { display: none; }
+  .ss-status { padding: 5px 8px; }
+  .ss-appbar { padding: 6px 10px; }
+  .ss-frame-body { margin-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-ribbon, .ss-toolset, .ss-island { transition: none; }
+}

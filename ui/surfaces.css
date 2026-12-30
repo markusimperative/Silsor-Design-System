@@ -1,0 +1,41 @@
+/* Native modal isolation with an unchanged page width behind the preview. */
+:root:has(.ss-modal:modal) { overflow: hidden; }
+:root:has(.ss-modal[data-ss-gutter]:modal) { scrollbar-gutter: stable; }
+.ss-modal {
+  box-sizing: border-box;
+  width: min(560px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: var(--ss-space-4);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-panel);
+  background: var(--ss-surface);
+  color: var(--ss-title);
+  box-shadow: var(--ss-shadow-popover);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform-origin: top left;
+}
+.ss-modal:not([open]) { display: none; }
+.ss-modal::backdrop {
+  background: rgb(16 29 51 / 30%);
+  opacity: 0;
+  transition: opacity var(--ss-slide) var(--ss-ease);
+}
+.ss-modal[data-ss-present]::backdrop { opacity: 1; }
+@starting-style {
+  .ss-modal[data-ss-present]::backdrop { opacity: 0; }
+}
+:root[data-motion="reduced"] .ss-modal::backdrop { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-modal::backdrop { transition: none; }
+}
+[data-ss-origin] { visibility: hidden !important; }
+.ss-stack { position: relative; overflow: clip; }
+.ss-stack > [data-ss-view][hidden] { display: none !important; }
+.ss-stack > [data-ss-leaving] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.ss-stack :focus-visible { outline-offset: -2px; }

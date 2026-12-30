@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 264" role="img" aria-label="A sailboat in a blue inlet by moonlight">
+<rect width="360" height="264" fill="#182f53"/>
+<path fill="#25476a" d="M0 84Q128 72 220 45t140-24v159H0"/>
+<path fill="#3c6784" d="M0 88q172 38 360-36v135H0"/>
+<circle cx="109" cy="79" r="37" fill="#f8efc9"/>
+<path stroke="#d4e5cf" stroke-width="2" stroke-linecap="round" d="M37 27h.2M51 71h.2M192 52h.2M218 32h.2M238 71h.2M296 47h.2M82 15h.2M327 14h.2"/>
+<path fill="#699698" d="M0 112q65-19 159-9t201-22v99H0"/>
+<path fill="#244969" d="m0 89 47 16 40 19 52-6 43-12 77-8 46-13 55 5v90H0"/>
+<path fill="#142d48" d="m0 92 39 32 100 19 60-7 23-8 66-15 72-44v109H0"/>
+<path fill="#357887" d="M0 144h360v120H0z"/>
+<path fill="#20566e" d="m0 149 83 6-42 6 35 4-49 14 194-4-16-8 155-14v111H0"/>
+<path fill="#b9d1c5" d="m79 144 62 1-31 6 13 2-30 4 3-7zm11 18 42-5-5 5 18 1-68 5 23-4zm-21 14 73-3-29 4 6 6-46 6 14-10zm42 18 51-3-80 15-37-4 60-4z"/>
+<path fill="#e5ddb4" d="m248 88-4 86h-56q37-23 60-86"/>
+<path fill="#c5805c" d="M253 105q7 38 30 65l-31 4z"/>
+<path fill="#0c253e" d="M184 178h108l-14 11-71 3z"/>
+<path fill="#102d4b" d="m0 225 178-12-47 10 119-8-83 20 193-35v64H0"/>
+<path fill="#081e31" d="m0 170 48 30 29 11 3 18 88 35H0zm360 23-55 27-9 20-83 24h147z"/>
+</svg>

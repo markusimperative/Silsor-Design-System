@@ -1,0 +1,62 @@
+.ss-activity {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--ss-gap);
+  font: 500 var(--ss-text-control)/var(--ss-leading-control) var(--ss-font);
+  color: var(--ss-secondary);
+  transition: color var(--ss-slide);
+}
+.ss-activity:is([data-ss-state=processing],[data-ss-state=loading]) { color: var(--ss-accent-ink); }
+.ss-activity[data-ss-state=complete] { color: var(--ss-success); }
+.ss-activity[data-ss-state=error] { color: var(--ss-error); }
+.ss-activity-mark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.ss-activity-mark > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0;
+  scale: .8;
+  transition: opacity var(--ss-feedback), scale var(--ss-slide) var(--ss-ease);
+}
+.ss-activity-mark .ss-icon { --ss-icon-size: 15px; stroke-width: 2.2; }
+[data-ss-state=idle] .ss-activity-idle,
+[data-ss-state=processing] .ss-activity-processing,
+[data-ss-state=loading] .ss-activity-loading,
+[data-ss-state=complete] .ss-activity-complete,
+[data-ss-state=error] .ss-activity-error { opacity: 1; scale: 1; }
+.ss-activity-mark i { width: 3px; height: 3px; border-radius: 2px; background: currentColor; }
+.ss-activity-processing i { height: 6px; }
+.ss-activity-processing i:nth-child(2) { height: 11px; }
+.ss-activity-loading i:nth-child(2) { opacity: .7; }
+.ss-activity-loading i:nth-child(3) { opacity: .45; }
+@keyframes ss-bars {
+  0%, 74%, 100% { transform: scaleY(.65); }
+  37% { transform: scaleY(1.38); }
+}
+@keyframes ss-dots {
+  0%, 82%, 100% { opacity: .24; transform: scale(.8); }
+  23%, 58% { opacity: 1; transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion=reduced]) [data-ss-state=processing] .ss-activity-processing i {
+    animation: ss-bars 1.15s var(--ss-delay, 0s) ease-in-out infinite;
+  }
+  :root:not([data-motion=reduced]) [data-ss-state=loading] .ss-activity-loading i {
+    animation: ss-dots 1.5s var(--ss-delay, 0s) ease-in-out infinite;
+  }
+  .ss-activity-mark i:nth-child(2) { --ss-delay: .14s; }
+  .ss-activity-mark i:nth-child(3) { --ss-delay: .28s; }
+}
+@media (forced-colors: active) {
+  .ss-activity-mark i { background: CanvasText; }
+}

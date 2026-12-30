@@ -1,0 +1,196 @@
+/* A zero-height sticky layer keeps native wheel and touch scrolling inside the reader. */
+.ss-annotations {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  height: 0;
+  pointer-events: none;
+  color: var(--ss-body);
+  font: var(--ss-text-control)/var(--ss-leading-body) var(--ss-font);
+}
+.ss-annotations [hidden] { display: none !important; }
+.ss-annotation-layer { position: absolute; inset: 0 0 auto; overflow: clip; }
+.ss-annotations [data-kind=note] { --ss-annotation-color: var(--ss-violet); }
+.ss-annotations [data-kind=review] { --ss-annotation-color: var(--ss-amber); }
+.ss-annotation-layer > svg {
+  display: block;
+  fill: none;
+  stroke-linecap: round;
+}
+.ss-annotation-layer > svg path { stroke: var(--ss-annotation-color); opacity: .52; }
+.ss-annotation-layer > svg circle { fill: var(--ss-annotation-color); }
+.ss-annotation-layer > svg path[data-active] { opacity: 1; stroke-width: 1.5; }
+.ss-reader ::highlight(ss-annotation-note) { text-decoration: underline dotted var(--ss-violet); }
+.ss-reader ::highlight(ss-annotation-review) { text-decoration: underline dotted var(--ss-amber); }
+.ss-reader ::highlight(ss-annotation-note-active) {
+  text-decoration: underline solid var(--ss-violet);
+  background-color: color-mix(in srgb, var(--ss-violet) 14%, transparent);
+}
+.ss-reader ::highlight(ss-annotation-review-active) {
+  text-decoration: underline solid var(--ss-amber);
+  background-color: color-mix(in srgb, var(--ss-amber) 14%, transparent);
+}
+
+/* Leave space on either side for a keyboard focus ring. A dense set of
+   annotations can scroll within the rail without lengthening the page. */
+.ss-annotation-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.ss-annotation-tag {
+  pointer-events: auto;
+  position: absolute;
+  left: 4px;
+  width: calc(100% - 8px);
+  height: 30px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--ss-radius-group);
+  border: 1px solid color-mix(in srgb, var(--ss-annotation-color) 20%, var(--ss-line));
+  box-shadow: var(--ss-shadow-thumb);
+  padding: 0 8px;
+  font: var(--ss-weight-medium) var(--ss-text-control)/var(--ss-leading-control) var(--ss-font);
+  color: var(--ss-annotation-color);
+  background: color-mix(in srgb, var(--ss-annotation-color) 6%, var(--ss-raised));
+  cursor: pointer;
+  transition: background-color var(--ss-feedback), color var(--ss-feedback), border-color var(--ss-feedback);
+}
+.ss-annotation-tag span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-annotation-tag:hover {
+  background: color-mix(in srgb, var(--ss-annotation-color) 12%, var(--ss-raised));
+  border-color: var(--ss-annotation-color);
+}
+.ss-annotation-tag[aria-expanded=true] {
+  background: var(--ss-annotation-color);
+  color: var(--ss-on-action);
+  border-color: transparent;
+}
+.ss-annotation-tag:focus-visible { outline: 2px solid var(--ss-ring); outline-offset: 1px; }
+[data-ss-compact] > .ss-annotation-tag {
+  padding: 0;
+  font-size: var(--ss-text-small);
+  font-variant-numeric: tabular-nums;
+}
+[data-ss-compact] > .ss-annotation-tag > * { display: none; }
+[data-ss-compact] > .ss-annotation-tag::after { content: attr(data-number); }
+
+.ss-annotation-panel {
+  --ss-target: 30px;
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-gap);
+  padding: 10px 12px 12px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-panel);
+  background: var(--ss-raised);
+  box-shadow: var(--ss-shadow-popover);
+  opacity: 0;
+  transition: opacity var(--ss-feedback) var(--ss-exit);
+}
+.ss-annotation-panel[data-ss-open] { opacity: 1; transition-timing-function: var(--ss-enter); }
+.ss-annotation-panel[inert] { pointer-events: none; }
+.ss-annotation-panel:focus-visible { outline: 2px solid var(--ss-ring); }
+.ss-annotation-panel[data-short] { --ss-target: 28px; padding: 6px 10px 8px; gap: 4px; }
+.ss-annotation-panel[data-short] .ss-annotation-actions { padding-top: 4px; }
+.ss-annotation-panel[data-short] .ss-annotation-body .ss-annotation-options { margin-top: 4px; }
+.ss-annotation-panel[data-short] .ss-annotation-quote { max-height: 3em; padding: 4px; }
+.ss-annotation-panel[data-tight] { overflow: auto; scrollbar-width: thin; }
+.ss-annotation-panel[data-tight] .ss-annotation-body { overflow: visible; }
+.ss-annotation-panel::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border: inherit;
+  border-right: 0;
+  border-bottom: 0;
+  translate: -50% -50%;
+}
+.ss-annotation-panel[data-attach=top]::before { left: var(--ss-tip); top: 0; rotate: 45deg; }
+.ss-annotation-panel[data-attach=bottom]::before { left: var(--ss-tip); top: 100%; rotate: 225deg; }
+.ss-annotation-panel[data-attach=left]::before { left: 0; top: var(--ss-tip); rotate: -45deg; }
+.ss-annotation-panel[data-attach=right]::before { left: 100%; top: var(--ss-tip); rotate: 135deg; }
+.ss-annotation-panel[data-attach=top-left]::before { left: 3px; top: 3px; }
+.ss-annotation-panel[data-attach=top-right]::before { left: calc(100% - 3px); top: 3px; rotate: 90deg; }
+.ss-annotation-panel[data-attach=bottom-right]::before { left: calc(100% - 3px); top: calc(100% - 3px); rotate: 180deg; }
+.ss-annotation-panel[data-attach=bottom-left]::before { left: 3px; top: calc(100% - 3px); rotate: -90deg; }
+.ss-annotation-heading, .ss-annotation-actions, .ss-annotation-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.ss-annotation-heading strong {
+  color: var(--ss-annotation-color);
+  font-weight: var(--ss-weight-strong);
+  font-size: var(--ss-text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ss-annotation-heading button { flex: none; }
+.ss-annotation-body { overflow: auto; scrollbar-width: thin; }
+.ss-annotation-body p { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.ss-annotation-body p:not([hidden]) + .ss-annotation-options { margin-top: 10px; }
+.ss-annotation-options { flex-wrap: wrap; gap: 2px; font-variant-numeric: tabular-nums; --ss-target: 28px; }
+.ss-annotation-options .ss-button:focus-visible { outline-offset: -2px; }
+.ss-annotation-options [data-command=original] {
+  margin-right: auto;
+  padding-inline: var(--ss-space-2);
+}
+.ss-annotation-options [aria-pressed=true] {
+  background: var(--ss-accent);
+  color: var(--ss-accent-ink);
+  border-color: var(--ss-accent-border);
+}
+.ss-annotation-quote {
+  box-sizing: content-box;
+  min-height: 1.44em;
+  max-height: 7.2em;
+  transition: height var(--ss-slide) var(--ss-ease);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-radius: var(--ss-radius);
+  margin-top: 6px;
+  padding: var(--ss-space-2);
+  background: var(--ss-soft);
+  color: var(--ss-ink);
+  font: var(--ss-text-reading)/1.44 var(--ss-reading);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@keyframes ss-quote-arrive {
+  from { opacity: .58; translate: 0 2px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-motion=reduced]) .ss-annotation-quote > div {
+    animation: ss-quote-arrive var(--ss-feedback) var(--ss-enter);
+  }
+}
+.ss-annotation-actions { border-top: 1px solid var(--ss-line); padding-top: var(--ss-gap); }
+.ss-annotation-actions [data-command=remove] { padding-inline: 5px; color: var(--ss-secondary); }
+.ss-annotation-actions [data-command=remove]:hover { color: var(--ss-error); }
+:root[data-motion=reduced] :is(.ss-annotation-panel, .ss-annotation-quote) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-annotation-panel, .ss-annotation-quote { transition: none; }
+}
+@media (forced-colors: active) {
+  .ss-annotation-layer > svg circle { fill: LinkText; }
+  .ss-annotation-layer > svg path { opacity: 1; stroke: LinkText; }
+  .ss-annotation-tag[aria-expanded=true], .ss-annotation-options [aria-pressed=true] { border-color: Highlight; }
+  .ss-reader ::highlight(ss-annotation-note-active),
+  .ss-reader ::highlight(ss-annotation-review-active) { text-decoration: double underline; }
+  .ss-annotation-panel { border-color: CanvasText; }
+}

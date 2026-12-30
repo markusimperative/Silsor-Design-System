@@ -37,7 +37,30 @@ svg { flex-shrink: 0; }
 .journal span { display: flex; padding: 14px 18px; align-items: center; gap: 8px; font-weight: 600; }
 .journal svg { transition: translate var(--ss-slide) var(--ss-ease); }
 .journal:hover svg { translate: 3px 0; }
-.patterns { list-style: none; margin: 16px 0 0; padding: 0; }
+.pattern-title { margin: 26px 0 2px; font-size: 15px; font-weight: 600; }
+.activity-demo {
+  margin-block: 20px;
+  padding: clamp(14px, 3vw, 36px);
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  background: var(--ss-page);
+  border-radius: var(--ss-radius-panel);
+}
+.activity-sample {
+  display: grid;
+  width: min(100%, 290px);
+  height: 66px;
+  padding-inline: 18px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-panel);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow);
+}
+.states { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.states button { padding-inline: 11px; }
+.states [aria-pressed=true] { border-color: var(--ss-accent-border); }
+.patterns { list-style: none; margin: 0; padding: 0; }
 .patterns li {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(224px,100%), 1fr));

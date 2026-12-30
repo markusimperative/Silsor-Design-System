@@ -1,0 +1,14 @@
+/* The adaptive panel owns height. The stack only moves the tools. */
+.ss-inspector {
+  min-width: 0;
+  color: var(--ss-title);
+  font: var(--ss-text-control)/var(--ss-leading-body) var(--ss-font);
+}
+.ss-inspector > [data-ss-view] { display: flow-root; overflow-wrap: anywhere; }
+.ss-inspector :where(input:not([type=checkbox]), textarea, select) { box-sizing: border-box; max-width: 100%; }
+.ss-inspector :where(summary, label) { color: var(--ss-body); }
+.ss-inspector summary { cursor: pointer; }
+.ss-inspector :where(summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: -2px;
+}

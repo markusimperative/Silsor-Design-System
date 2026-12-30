@@ -6,7 +6,17 @@ A small set of browser controls for document interfaces. Drag a switch to previe
 
 ![Pages, Navigation and margin controls around an illustrated sample page](catalogue/preview.png)
 
-## New in v1.2.0
+## New in v1.3.0
+
+Open the [Field journal in Navigation](workspace.html#review) to try contextual editing and review. Edits and notes in this fictional journal last until you reload the page.
+
+1. Click the illustration and expand Colour. Click a paragraph and return to the image. Edit remembers which controls you expanded.
+2. Select words across two lines. Choose Add note, type a comment and submit it. Zoom in and watch the margin tag stay with the words.
+3. Open Review 2. Use the arrows to compare the two alternatives, then choose Original. The comparison leaves the journal text intact.
+4. In Navigation, filter to reviews. Choose a passage on another page and scroll back through the headings.
+5. In the [activity demo](index.html#activity), switch between processing and loading, then try completion and error feedback.
+
+## Workspace patterns
 
 Open [Field journal](workspace.html) to try five patterns together in a fictional illustrated document.
 
@@ -62,6 +72,11 @@ Copy the [ui](ui/) folder and [LICENSE](LICENSE) into your project. Load the fou
 | Navigate nested views or expand a preview into a dialog | [Menus and previews](docs/surfaces.md) | [surfaces.css](ui/surfaces.css) and [surfaces.js](ui/surfaces.js) |
 | Select and reorder rows together | [Selection](docs/selection.md) | [selection.css](ui/selection.css) and [selection.js](ui/selection.js) with collection |
 | Follow a page, zoom or visit text matches | [Reader](docs/reader.md) | [reader.css](ui/reader.css) and [reader.js](ui/reader.js) |
+| Switch tools with the selected object | [Inspector](docs/inspector.md) | [inspector.css](ui/inspector.css) and [inspector.js](ui/inspector.js) with surfaces and panels |
+| Locate the native selection and caret | [Text anchor](docs/text-anchor.md) | [text-anchor.css](ui/text-anchor.css) and [text-anchor.js](ui/text-anchor.js) |
+| Attach margin notes and compare alternatives | [Annotations](docs/annotations.md) | [annotations.css](ui/annotations.css) and [annotations.js](ui/annotations.js) with reader and controls |
+| Follow headings and nested entries | [Outline](docs/outline.md) | [outline.css](ui/outline.css) and [outline.js](ui/outline.js) |
+| Show progress, completion or a problem | [Activity](docs/activity.md) | [activity.css](ui/activity.css) and [activity.js](ui/activity.js) |
 | Decide what moves and what stays still | [Motion and accessibility](docs/motion.md) | [Principles](PRINCIPLES.md) and [decisions](DECISIONS.md) |
 
 The JavaScript loads as classic scripts. It shares a single `window.Silsor` namespace. There are no runtime packages, external fonts, analytics or build steps. Use a current browser with CSS nesting, `light-dark()`, Pointer Events and Web Animations support. The catalogue uses its own synthetic data and original illustrations. Applications supply their own documents, storage and business logic.

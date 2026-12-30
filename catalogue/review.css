@@ -1,0 +1,88 @@
+/* Example bindings for the Field journal. No journal selectors live in ui/. */
+#journalState { margin-right: 6px; flex: none; }
+#journalState[data-ss-state=idle] { color: var(--ss-muted); }
+#journalState .ss-activity-label { font-size: 12px; }
+#quickNote { padding-inline: 8px; color: var(--ss-accent-ink); }
+#pageList { display: flex; flex-direction: column; min-height: 0; gap: 7px; flex: 1; }
+#pageList, #outline { animation: journal-pane var(--ss-panel-in) var(--ss-ease); }
+#pageList { --origin: -6px; }
+#outline { --origin: 6px; }
+@keyframes journal-pane {
+  from { opacity: 0; translate: var(--origin) 0; }
+}
+#browse { flex: none; }
+#pageList .row-actions { padding-left: 6px; }
+#outlineFoot { padding-left: 6px; font-size: 12px; color: var(--ss-secondary); }
+.page-filter { gap: 3px; }
+#filter { flex: 1; }
+#picking { min-width: 53px; }
+#reading { position: relative; --ss-caret: #2056bf; }
+#reading .paper :is(p,h2) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  outline-offset: 3px;
+  min-height: 1em;
+  transition: line-height var(--ss-slide) var(--ss-ease);
+}
+#reading .paper :is(p,h2):focus { outline: none; }
+:root[data-ss-input=keyboard] #reading .paper :is(p,h2):focus-visible {
+  outline: 1px solid var(--ss-ring);
+}
+#reading .paper img { cursor: pointer; outline-offset: 3px; }
+#reading .paper img:focus-visible, #reading .paper img[data-inspected] { outline: 2px solid #215bc9; }
+.paper img {
+  margin-inline: auto;
+  transition: border-radius var(--ss-feedback), opacity var(--ss-feedback),
+    filter var(--ss-slide), max-height var(--ss-preview) var(--ss-ease);
+}
+.thumb .paper :is(h2,p), #proof .paper :is(h2,p) { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1em; }
+#edit { padding: 8px 8px 8px 14px; }
+#inspector .line { min-height: 32px; }
+#inspector .line > span, #inspector output { font-size: 12px; color: var(--ss-secondary); }
+#inspector .ss-range { width: 100%; }
+#inspector [data-journal] { padding: 4px; min-height: 30px; color: var(--ss-accent-ink); }
+#inspector [data-journal] + .line { margin: 4px 0 7px; padding-top: 7px; border-top: 1px solid var(--ss-line); }
+#inspector details { margin-top: 10px; padding-block: 10px 6px; border-top: 1px solid var(--ss-line); }
+#inspector details summary { list-style: none; font-weight: 500; }
+#inspector details summary svg { transition: rotate var(--ss-slide) var(--ss-ease); }
+#inspector details[open] summary svg { rotate: 180deg; }
+#inspector details .line { margin-top: 7px; }
+#inspector p { margin: 6px 0 12px; color: var(--ss-secondary); }
+#inspector .review-tip { margin: 8px 0 4px; border-top: 1px solid var(--ss-line); padding-top: 12px; }
+#seeNotes, #selectText { width: 100%; margin-bottom: 4px; }
+#selectText { margin-top: 9px; }
+#imageAlign { margin-block: 10px 14px; }
+#excerpt {
+  margin: 10px 0 14px;
+  padding: 2px 3px 2px 10px;
+  border-left: 2px solid var(--ss-accent-border);
+  color: var(--ss-body);
+  font: 15px/1.45 var(--ss-reading);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#comment { width: 100%; resize: vertical; margin: 6px 0; min-height: 70px; }
+#noteForm { padding-bottom: 4px; }
+#noteForm button { padding: 6px 10px; }
+@container ss-workspace (max-width: 1000px) {
+  .ss-appbar:has(#find[aria-expanded=true]) :is(#journalState,#quickNote) { display: none; }
+}
+@container ss-workspace (max-width: 540px) {
+  #journalState {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@container ss-workspace (max-width: 370px) {
+  .ss-appbar:has(#quickNote:not([hidden])) h1 { display: none; }
+  #quickNote { margin-left: auto; }
+}
+@media (forced-colors: active) {
+  #reading .paper [data-inspected], #reading .paper [contenteditable]:focus-visible { outline: 1px solid Highlight; }
+}

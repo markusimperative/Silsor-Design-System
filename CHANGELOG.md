@@ -1,5 +1,17 @@
 # Change log
 
+## v1.3.0
+
+Five optional patterns bring contextual editing and review to the [Field journal](workspace.html#review). The journal uses fictional passages and alternatives, with changes held in memory.
+
+- [Inspector](docs/inspector.md) switches tool groups in a 200 px panel and remembers disclosures.
+- [Text anchor](docs/text-anchor.md) measures the native selection and caret across line breaks, scrolling and zoom.
+- [Annotations](docs/annotations.md) place tags beside text ranges, resolve collisions and open an anchored comparison.
+- [Outline](docs/outline.md) filters nested entries and follows the reader. The [reader](docs/reader.md) can reveal a range without changing zoom or running a search.
+- [Activity](docs/activity.md) pairs a generic indicator with an accessible label for idle, processing, loading, completion and errors.
+
+Each pattern includes a guide and [browser checks](tests/index.html). See [coverage](COVERAGE.md) for what the host supplies.
+
 ## v1.2.0
 
 The new [Field journal](workspace.html) combines five optional patterns in one offline example.

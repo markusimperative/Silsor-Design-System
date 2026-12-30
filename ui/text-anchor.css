@@ -1,0 +1,19 @@
+/* Keep the selection native, including keyboard extension and touch handles. */
+@media (forced-colors: none) {
+  [data-ss-text-anchor]::selection, [data-ss-text-anchor] ::selection {
+    background: var(--ss-selection);
+    color: var(--ss-selection-ink);
+  }
+  [data-ss-text-anchor="active"] :focus[contenteditable] { caret-color: transparent; }
+}
+.ss-text-caret {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: var(--ss-caret, var(--ss-action));
+}
+@media (forced-colors: active) {
+  .ss-text-caret { display: none; }
+}

@@ -14,7 +14,13 @@
   <link rel="stylesheet" href="ui/selection.css">
   <link rel="stylesheet" href="ui/reader.css">
   <link rel="stylesheet" href="ui/frame.css">
+  <link rel="stylesheet" href="ui/inspector.css">
+  <link rel="stylesheet" href="ui/text-anchor.css">
+  <link rel="stylesheet" href="ui/annotations.css">
+  <link rel="stylesheet" href="ui/outline.css">
+  <link rel="stylesheet" href="ui/activity.css">
   <link rel="stylesheet" href="catalogue/workspace.css">
+  <link rel="stylesheet" href="catalogue/review.css">
   <script defer src="ui/input.js"></script>
   <script defer src="ui/segmented.js"></script>
   <script defer src="ui/panels.js"></script>
@@ -23,13 +29,21 @@
   <script defer src="ui/selection.js"></script>
   <script defer src="ui/reader.js"></script>
   <script defer src="ui/frame.js"></script>
+  <script defer src="ui/inspector.js"></script>
+  <script defer src="ui/text-anchor.js"></script>
+  <script defer src="ui/annotations.js"></script>
+  <script defer src="ui/outline.js"></script>
+  <script defer src="ui/activity.js"></script>
   <script defer src="catalogue/workspace.js"></script>
+  <script defer src="catalogue/review.js"></script>
 </head>
 <body>
-  <main class="ss-frame" aria-label="Field journal example">
+  <main id="review" class="ss-frame" aria-label="Field journal example">
     <header class="ss-appbar">
       <a href="index.html#workspace" aria-label="Back to catalogue" title="Back to catalogue"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Catalogue</span></a>
       <h1>Field journal</h1>
+      <span class="ss-activity" id="journalState" title="Changes stay in this example until you reload it">Local demo</span>
+      <button type="button" class="ss-button" id="quickNote" aria-keyshortcuts="Control+Alt+m" hidden><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm7 4v6m-3-3h6"/></svg>Add note</button>
       <div class="find" role="search">
         <button type="button" class="ss-button" data-style="icon" id="find" title="Find in journal" aria-label="Find in journal" aria-expanded="false" aria-controls="search"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Zm-2 4.5 6 6"/></svg></button>
         <div id="search" inert>
@@ -58,6 +72,7 @@
           <section data-ss-view="keys" hidden>
             <button type="button" class="ss-button" data-style="quiet" data-ss-back><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Shortcuts</button>
             <dl>
+              <dt>Add a note</dt><dd>Ctrl Alt M</dd>
               <dt>Find</dt><dd>Ctrl / ⌘ F</dd>
               <dt>Next result</dt><dd>Enter</dd>
               <dt>Previous result</dt><dd>Shift Enter</dd>
@@ -112,35 +127,99 @@
       </div>
     </div>
     <div class="ss-frame-body">
-      <aside class="ss-panel" id="pages" aria-label="Pages" data-side="left">
-        <div class="line"><strong>Pages</strong><button class="ss-button" data-style="quiet" type="button" id="picking" aria-pressed="false">Select</button></div>
-        <input type="search" class="ss-input" id="filter" placeholder="Filter pages" aria-label="Filter pages by title" autocomplete="off">
-        <p id="empty" hidden>No matching pages</p>
-        <div id="order" class="ss-collection" role="group" data-list aria-label="Select and reorder pages"></div>
-        <div class="line row-actions">
-          <span id="selected" role="status">1 selected</span>
-          <button type="button" class="ss-button" data-style="icon" id="up" title="Move up" aria-label="Move up" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
-          <button type="button" class="ss-button" data-style="icon" id="down" title="Move down" aria-label="Move down" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <aside class="ss-panel" id="pages" aria-label="Pages and navigation" data-side="left">
+        <div class="ss-segmented" id="browse" role="tablist" aria-label="Browse journal">
+          <button type="button" id="pageTab" role="tab" aria-selected="true" aria-controls="pageList">Pages</button>
+          <button type="button" id="outlineTab" role="tab" aria-selected="false" aria-controls="outline">Navigation</button>
+        </div>
+        <div id="pageList" role="tabpanel" aria-labelledby="pageTab">
+          <div class="line page-filter">
+            <input type="search" class="ss-input" id="filter" placeholder="Filter pages" aria-label="Filter pages by title" autocomplete="off">
+            <button type="button" class="ss-button" data-style="quiet" id="picking" aria-pressed="false">Select</button>
+          </div>
+          <p id="empty" hidden>No matching pages</p>
+          <div id="order" class="ss-collection" role="group" data-list aria-label="Select and reorder pages"></div>
+          <div class="line row-actions">
+            <span id="selected" role="status">1 selected</span>
+            <button type="button" class="ss-button" data-style="icon" id="up" title="Move up" aria-label="Move up" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button type="button" class="ss-button" data-style="icon" id="down" title="Move down" aria-label="Move down" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+        <div id="outline" class="ss-outline" role="tabpanel" aria-labelledby="outlineTab" hidden></div>
+        <div id="outlineFoot" class="line row-actions" hidden>
+          <span id="place"></span>
+          <button type="button" id="firstPage" class="ss-button" data-style="icon" aria-label="Go to beginning" title="Go to beginning"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 20V9m-5 5 5-5 5 5"/></svg></button>
         </div>
       </aside>
       <section id="reading" class="ss-stage ss-reader" role="region" aria-label="Journal pages" tabindex="0">
         <div data-ss-content></div>
       </section>
-      <aside class="ss-panel" id="edit" data-side="right" data-ss-adaptive aria-label="Page appearance">
-        <div>
-          <div class="line"><strong>Appearance</strong><button type="button" class="ss-button" data-style="icon" id="resetPage" title="Reset appearance" aria-label="Reset appearance" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
-          <div id="paperStyle">
-            <label>Paper</label>
-            <div class="ss-segmented" role="group" aria-label="Paper colour" id="paper"><button type="button" aria-pressed="true">Ivory</button><button type="button" aria-pressed="false">White</button></div>
-            <label class="line">Illustrations<input type="checkbox" role="switch" class="ss-switch" id="art" checked></label>
-          </div>
-          <details id="more">
-            <summary>Image settings<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <label class="line" for="corners">Corners<output id="radius">0 px</output></label>
-            <input id="corners" class="ss-range" type="range" min="0" max="60" value="0">
-            <label class="line" for="opacity">Opacity<output id="strength">100%</output></label>
-            <input id="opacity" class="ss-range" type="range" min="20" max="100" value="100">
-          </details>
+      <aside class="ss-panel" id="edit" data-side="right" data-ss-adaptive aria-label="Edit selection">
+        <div class="ss-inspector" id="inspector">
+          <section data-ss-view="journal">
+            <div class="line"><strong>Appearance</strong><button type="button" class="ss-button" data-style="icon" id="resetPage" title="Reset appearance" aria-label="Reset appearance" ><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
+            <div id="paperStyle">
+              <label>Paper</label>
+              <div class="ss-segmented" role="group" aria-label="Paper colour" id="paper"><button type="button" aria-pressed="true">Ivory</button><button type="button" aria-pressed="false">White</button></div>
+              <label class="line">Illustrations<input type="checkbox" role="switch" class="ss-switch" id="art" checked></label>
+            </div>
+            <details id="more" data-ss-disclosure="journal-images">
+              <summary>Image settings<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <label class="line" for="corners">Corners<output id="radius">0 px</output></label>
+              <input id="corners" class="ss-range" type="range" min="0" max="60" value="0">
+              <label class="line" for="opacity">Opacity<output id="strength">100%</output></label>
+              <input id="opacity" class="ss-range" type="range" min="20" max="100" value="100">
+            </details>
+            <div class="review-tip">
+              <strong>Review</strong>
+              <p>Select words to add a note or open a margin tag to read one.</p>
+              <button type="button" id="seeNotes" class="ss-button"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13v14H7zM16 4V3H4v14h1m5-6h7m-7 4h4"/></svg>View outline</button>
+            </div>
+          </section>
+          <section data-ss-view="text" hidden>
+            <button type="button" class="ss-button" data-style="quiet" data-journal><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Journal</button>
+            <div class="line"><strong id="kind">Paragraph</strong><span id="wordCount"></span></div>
+            <div class="line">
+              <label for="emphasis">Italic</label>
+              <input type="checkbox" class="ss-switch" id="emphasis" role="switch">
+            </div>
+            <details data-ss-disclosure="spacing" open>
+              <summary>Spacing<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <label class="line" for="spacing">Line height<output id="leading"></output></label>
+              <input class="ss-range" type="range" min="100" max="200" value="144" id="spacing">
+            </details>
+            <button type="button" id="selectText" class="ss-button"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h13v3m-6-3v14m-3 0h6m0-7h7m-3-3v8q0 2 3 2"/></svg>Select text</button>
+          </section>
+          <section data-ss-view="selection" hidden>
+            <button type="button" class="ss-button" data-style="quiet" data-journal><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Journal</button>
+            <div class="line"><strong>Selected text</strong><span id="selectionCount"></span></div>
+            <blockquote id="excerpt"></blockquote>
+            <form id="noteForm">
+              <label for="comment">Note</label>
+              <textarea class="ss-input" id="comment" rows="3" maxlength="400" placeholder="Write a note…" required></textarea>
+              <div class="line">
+                <button class="ss-button" type="button" data-style="quiet" id="cancelNote">Cancel</button>
+                <button class="ss-button" type="submit" data-style="primary" id="addNote" disabled>Add note</button>
+              </div>
+            </form>
+          </section>
+          <section data-ss-view="image" hidden>
+            <button type="button" class="ss-button" data-style="quiet" data-journal><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Journal</button>
+            <div class="line"><strong>Illustration</strong><button class="ss-button" type="button" data-style="icon" id="clearImage" title="Reset this illustration" aria-label="Reset this illustration"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
+            <p id="imageDescription"></p>
+            <label class="line" for="imageWidth">Width<output id="imagePercent"></output></label>
+            <input id="imageWidth" type="range" class="ss-range" min="50" max="100" value="100">
+            <div class="ss-segmented" role="group" id="imageAlign" aria-label="Illustration alignment">
+              <button type="button" aria-label="Left" aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h15M4 20h9"/></svg></button>
+              <button type="button" aria-label="Centre" aria-pressed="true"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 10h10M4 15h16M8 20h8"/></svg></button>
+              <button type="button" aria-label="Right" aria-pressed="false"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M10 10h10M5 15h15M11 20h9"/></svg></button>
+            </div>
+            <details data-ss-disclosure="image-tone">
+              <summary>Colour<svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <label class="line" for="saturation">Saturation<output id="toneValue"></output></label>
+              <input id="saturation" class="ss-range" type="range" min="0" max="150" value="100">
+            </details>
+          </section>
         </div>
       </aside>
     </div>

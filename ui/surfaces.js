@@ -188,7 +188,7 @@
         tracks.push(previous.animate([outgoing, {opacity: 0, transform: 'translateX(' + direction * -18 + 'px)'}],
           {...timing, duration: 155}));
         tracks.push(next.animate([incoming, {opacity: 1, transform: 'none'}], timing));
-        if (height !== oldHeight) tracks.push(root.animate([{height: oldHeight + 'px'}, {height: height + 'px'}], timing));
+        if (height !== oldHeight && !root.matches('.ss-panel[data-ss-adaptive] > :only-child')) tracks.push(root.animate([{height: oldHeight + 'px'}, {height: height + 'px'}], timing));
         untilSettled(tracks, () => { if (turn === revision) settle(); });
       }
       if (target !== false) {

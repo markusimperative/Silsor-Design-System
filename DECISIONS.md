@@ -14,6 +14,14 @@ Record the reason for a decision when reversing it could change how someone work
 | Keep page identity independent of its order | Renumbering after a move can send readers back to a different page. | Save a reading point, move the page and restore the snapshot using its original key. |
 | Keep examples independent | A developer can inspect, reuse and test a component offline using ordinary files. | Open the catalogue and checks from a fresh copy without network access. |
 
+## Contextual editing and review
+
+- Keep tool groups mounted so a new selection can reuse controls and disclosure preferences. Let one outer panel animate the height.
+- Use browser ranges to measure words and lines. Native editing still handles composition, undo, touch handles and ambiguous line endings.
+- Move the margin tag with the measured text on every frame. Reserve easing for opening the review and comparing alternatives so the tag never trails a scroll.
+- Separate a user's navigation request from an update to the current reading position. This prevents a scroll from triggering another scroll.
+- Let the host signal activity and completion explicitly. A label keeps the states understandable when motion is reduced or colour is unavailable.
+
 ## Interruption and continuity
 
 - A gesture gets the first Escape. A second Escape can dismiss the host. A single key should reverse one decision.

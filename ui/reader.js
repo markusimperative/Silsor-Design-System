@@ -151,18 +151,23 @@
       ranges = [];
       selected = -1;
     }
+    // Let an outline target the same reading line and interruptible travel as Find.
+    function reveal(range) {
+      if (!range || !stack.contains(range.commonAncestorContainer)) return false;
+      const b = (api.rangeRects?.(range) || range.getClientRects())[0];
+      if (!b) return false;
+      const base = stack.getBoundingClientRect();
+      travel(scale, {x: (b.left + b.width / 2 - base.left) / scale,
+        y: (b.top + b.height / 2 - base.top) / scale}, center(), readingLine());
+      return true;
+    }
     function visit(index, scroll = true) {
       if (selected >= 0) colour('ss-result', [ranges[selected]], false);
       selected = index;
       if (selected >= 0) {
         const match = ranges[selected];
         colour('ss-result', [match], true);
-        if (scroll) {
-          const b = match.getClientRects()[0];
-          const base = stack.getBoundingClientRect();
-          if (b) travel(scale, {x: (b.left + b.width / 2 - base.left) / scale,
-            y: (b.top + b.height / 2 - base.top) / scale}, center(), readingLine());
-        }
+        if (scroll) reveal(match);
       }
       results();
     }
@@ -211,6 +216,7 @@
         if (page) travel(scale, {x: (view.scrollLeft + center() - left) / scale, y: page.offsetTop}, center(), gutter);
       },
       refresh: () => refresh(),
+      reveal,
       snapshot() { read(); return {...position}; },
       restore,
       find(value) {

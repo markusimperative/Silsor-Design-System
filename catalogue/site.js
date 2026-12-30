@@ -66,6 +66,22 @@
   window.addEventListener('resize', follow);
   follow();
 
+  const activity = window.Silsor.activity(byId('sampleStatus'));
+  const messages = {
+    idle: 'Ready for review', processing: 'Checking passages', loading: 'Loading notes',
+    complete: 'Review complete', error: 'Notes unavailable. Try again.'
+  };
+  for (const button of all('[data-phase]')) {
+    button.onclick = () => {
+      for (const choice of all('[data-phase]')) choice.setAttribute('aria-pressed', String(choice === button));
+      const phase = button.dataset.phase;
+      activity.set(phase, messages[phase]);
+      const code = document.querySelector('[data-example="activity"] code');
+      code.textContent = examples.activity.slice(0, -2).concat(
+        "  status.set('" + phase + "', '" + messages[phase] + "')", '</script>').join('\n');
+    };
+  }
+
   const names = {coast: 'Coastal light', hills: 'Inland trail'};
   function chosen(items, button) {
     for (const item of items) {
@@ -245,12 +261,19 @@
       '  };',
       '</script>'
     ],
+    activity: [
+      '<span id="reviewStatus" class="ss-activity">Ready for review</span>',
+      '<script>',
+      "  const status = Silsor.activity(document.getElementById('reviewStatus'))",
+      "  status.set('idle', 'Ready for review')",
+      '</script>'
+    ],
     tokens: ['<html lang="en" data-tone="dark" data-accent="violet">', '<!-- Apply these attributes to your existing html element. -->'],
     start: [
       '<link rel="stylesheet" href="ui/foundations.css">',
-      ...['controls','segmented','panels','collection','surfaces','selection','reader','frame']
+      ...['controls','segmented','panels','collection','surfaces','selection','reader','frame','inspector','text-anchor','annotations','outline','activity']
         .map(name => '<link rel="stylesheet" href="ui/' + name + '.css">'),
-      ...['input','segmented','panels','collection','surfaces','selection','reader','frame']
+      ...['input','segmented','panels','collection','surfaces','selection','reader','frame','inspector','text-anchor','annotations','outline','activity']
         .map(name => '<script defer src="ui/' + name + '.js"></script>')
     ]
   };

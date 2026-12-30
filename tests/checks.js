@@ -279,7 +279,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   });
 
   delete document.documentElement.dataset.motion;
-  for (const name of ['Frame','Surfaces','Selection','Reader']) {
+  for (const name of ['Frame','Surfaces','Selection','Reader','Inspector','TextAnchor','Annotations','Outline','Activity']) {
     const run = window['test' + name];
     try {
       if (!run) throw new Error('Missing test script');

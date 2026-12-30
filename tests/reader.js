@@ -62,6 +62,15 @@ window.testReader = async ({check, expect, fixture, frame}) => {
       reader.fit();
       expect(!view.scrollLeft && view.scrollWidth <= view.clientWidth + 1, 'Fit left horizontal overflow');
     });
+    await check('An outline reveals a range without changing zoom or opening Find', () => {
+      reader.zoom(1.25);
+      const range = document.createRange();
+      range.selectNodeContents(stack.querySelector('em'));
+      expect(reader.reveal(range) && reader.current === 'a', 'Range was not reached');
+      expect(reader.scale === 1.25 && !results?.count, 'Range navigation changed zoom or started Find');
+      range.selectNodeContents(fixture);
+      expect(!reader.reveal(range), 'An unrelated range moved the reader');
+    });
     await check('Find visits inline phrases and restores the original zoom, focus and scroll', async () => {
       reader.zoom(1);
       reader.go('b');

@@ -14,6 +14,10 @@ Movement answers a question. Where did the new item come from? Which setting cha
 | Removal | 165 ms | Shrink and fade the departing item before neighbours take its place. |
 | Reorder and insertion | 360 ms and 220 ms | Move surviving items. Start the new item 90 ms into that phase. |
 | Duplication | 420 ms separation, 390 ms travel | Share one highlight, return the original over 245 ms and bring in the copy label at the destination. Alternate grid rows follow 54 ms later. |
+| [Inspector](inspector.md) | 260 ms between tools | Let the outer panel adjust height once. Keep the header and width fixed. |
+| [Text anchor](text-anchor.md) and [annotations](annotations.md) | Immediate tracking, 145 ms feedback and 170 ms quote resizing | Match the current text position while scrolling. Fade the review controls and keep the original text still. |
+| [Outline](outline.md) | Short disclosure transition | Keep the current row in view and avoid moving focus when the reader scrolls. |
+| [Activity](activity.md) | 1150 ms processing cycle, 1500 ms loading cycle | Change the label at once. Stop the loops on completion, error or reduced motion. |
 | Grid boundary | 265 ms | Let adjacent items leave one row and arrive on the next without cutting across the grid. |
 | Ribbon | 145 ms fade, 170 ms slide, 270 ms compact height | Keep the group selector and panel controls still. Make departing tools inert immediately. |
 | Nested menu | 260 ms | Move between levels while the lower edge follows the new content. Restore focus one level at a time. |
@@ -40,4 +44,6 @@ When adding a control, avoid depending on a transition ending to commit a value.
 7. In Appearance drag the selected theme, then press Escape. The first Escape cancels the gesture and the second closes Appearance. Check [input and focus](input.md) with a keyboard and a touch override.
 8. In the [Field journal](../workspace.html), select two pages and scroll to a third. Move the pair, filter by title, then clear the filter. Confirm each page retains its content and hidden pages keep their slots.
 9. Search for “water”, visit a result and press Escape halfway through opening its preview. Close Find and check the page, zoom and scroll position. Open Options and choose Appearance. Use Escape twice to return via the parent menu.
-10. Enable reduced motion and repeat. Check that every final state is still clear. Run the [browser checks](../tests/index.html) and inspect any failure.
+10. Open a review, change zoom and follow a passage from Navigation. Check that the tag stays with the words and the frame stays still.
+11. Switch between image, paragraph and selection tools before the previous transition finishes. Check focus, height and disclosure memory.
+12. Enable reduced motion and repeat. Check that every final state is still clear. Run the [browser checks](../tests/index.html) and inspect any failure.

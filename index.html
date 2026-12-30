@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="ui/segmented.css">
   <link rel="stylesheet" href="ui/panels.css">
   <link rel="stylesheet" href="ui/collection.css">
+  <link rel="stylesheet" href="ui/activity.css">
   <link rel="stylesheet" href="catalogue/site.css">
   <script defer src="ui/input.js"></script>
   <script defer src="ui/segmented.js"></script>
   <script defer src="ui/panels.js"></script>
   <script defer src="ui/collection.js"></script>
+  <script defer src="ui/activity.js"></script>
   <script defer src="catalogue/site.js"></script>
 </head>
 <body>
@@ -23,7 +25,7 @@
   <header class="top">
     <div>
       <a class="brand" href="#segments">Silsor <span>Design system</span></a>
-      <span class="version">v1.2</span>
+      <span class="version">v1.3</span>
       <a class="ss-button launch" href="workspace.html" aria-label="Open Field journal" title="Open Field journal"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18m3-13h6m-6 4h4"/></svg><span>Field journal</span></a>
       <button class="ss-button" type="button" data-style="quiet" data-ss-toggle aria-expanded="false" aria-controls="theme" aria-label="Appearance"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-6-4 3-3M5 19l3-3m0-8L5 5m11 11 3 3"/></svg><span>Appearance</span></button>
       <div id="theme" role="dialog" aria-label="Appearance" class="ss-popover" hidden>
@@ -62,6 +64,7 @@
       <a href="#panels"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M6 8h1m-1 4h1"/></svg>Panels & menus</a>
       <a href="#collections"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Collections</a>
       <a href="#workspace"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18m3-13h6m-6 4h4"/></svg>Workspace</a>
+      <a href="#activity"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity feedback</a>
       <h2>Foundations</h2>
       <a href="#tokens"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5h13v4M9.5 5v14m-3 0h6M15 13v-2h7v2m-3.5-2v8m-2 0h4"/></svg>Colour & type</a>
       <a href="#icons"><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zm13 0v6m-3-3h6"/></svg>Icons</a>
@@ -208,11 +211,20 @@
       </section>
       <section id="workspace">
         <h2>Workspace</h2>
-        <p>Try five patterns together in a four-page field journal. Select two pages, change their order, then find “water” and open a preview. Press Escape to return to your place.</p>
-        <a class="journal" href="workspace.html">
-          <img width="1376" height="880" loading="lazy" src="catalogue/workspace.png" alt="Field journal with the ribbon, thumbnail list and page appearance controls">
+        <p>Try a review in the four-page Field journal. Follow a passage from Navigation, compare two versions or select words and add a note. Edits last until you reload the example.</p>
+        <a class="journal" href="workspace.html#review">
+          <img width="1600" height="910" loading="lazy" src="catalogue/workspace.png" alt="The Field journal with a nested outline and a comparison pinned to a passage">
           <span>Open Field journal <svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </a>
+        <h3 class="pattern-title">Editing and review</h3>
+        <ul class="patterns">
+          <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/inspector.md">Contextual inspector</a><span>Select an illustration, change its width and switch to a paragraph.</span></li>
+          <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/text-anchor.md">Text and caret</a><span>Type in a heading and a paragraph. Compare the caret at two zoom levels.</span></li>
+          <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/annotations.md">Margin annotations</a><span>Open a review, cycle through its alternatives and compare with Original.</span></li>
+          <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/outline.md">Nested navigation</a><span>Filter the outline to Notes and visit one on another page.</span></li>
+          <li><a href="#activity">Activity feedback</a><span>Add a note to see completion feedback. Try all five states below.</span></li>
+        </ul>
+        <h3 class="pattern-title">Layout and navigation</h3>
         <ul class="patterns">
           <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/frame.md">Ribbon and layout</a><span>Switch tools while the page and panel buttons stay in place.</span></li>
           <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/surfaces.md#nested-menu">Panels and menus</a><span>Open Image settings or visit Appearance under Options.</span></li>
@@ -220,6 +232,25 @@
           <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/selection.md">Selection and order</a><span>Filter pages by title. Drag a grip or use the move arrows.</span></li>
           <li><a href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/reader.md">Reading and search</a><span>Zoom, visit a match and clear the query to restore your view.</span></li>
         </ul>
+      </section>
+      <section id="activity">
+        <h2>Activity feedback</h2>
+        <p>Choose a state to see how a small indicator can distinguish ongoing work from waiting for a resource. Change states mid-animation or turn on reduced motion in Appearance.</p>
+        <div class="activity-demo">
+          <div class="activity-sample">
+            <span class="ss-activity" id="sampleStatus">Ready for review</span>
+          </div>
+          <div class="states" role="group" aria-label="Activity state">
+            <button type="button" class="ss-button" aria-pressed="true" data-phase="idle">Idle</button>
+            <button type="button" class="ss-button" aria-pressed="false" data-phase="processing">Processing</button>
+            <button type="button" class="ss-button" aria-pressed="false" data-phase="loading">Loading</button>
+            <button type="button" class="ss-button" aria-pressed="false" data-phase="complete">Complete</button>
+            <button type="button" class="ss-button" aria-pressed="false" data-phase="error">Error</button>
+          </div>
+        </div>
+        <div class="links"><details class="example-code" data-example="activity"><summary><svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/activity.md">Usage guide <svg class="ss-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
       </section>
       <section id="tokens">
         <h2>Colour &amp; type</h2>

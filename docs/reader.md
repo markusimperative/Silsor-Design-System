@@ -53,6 +53,7 @@ The reader adds a temporary wrapper to measure the scrollable extent without rew
 | `reader.current`, `reader.scale` | Read the current page key and displayed zoom factor. A reading line one third down the viewport follows native scrolling. At the end it follows the last page. |
 | `reader.targetScale` | Use the requested zoom factor for repeated steps. For example, `reader.zoom(reader.targetScale + .1)` adds ten percentage points even during an earlier step. |
 | `reader.go(key)` | Align the requested page near the top, clamped to available space. The native selection and keyboard focus stay in place. |
+| `reader.reveal(range)` | Move a native range to the reading line without starting a search. Use this when visiting an annotation from the outline. Returns false if the range is outside the stack or has no visible text geometry. |
 | `reader.zoom(factor)` | Pass 1 for 100%. The factor is limited to 0.1–4. A preset or slider keeps the centre anchored. Ctrl + wheel follows the pointer where scroll bounds allow. |
 | `reader.fit()` | Fit the page width inside the gutters. Fit follows width changes until the next manual zoom. |
 | `reader.snapshot()`, `reader.restore(snapshot)` | Save and revisit the reading point, zoom and fit mode. Use the same keys to follow a reordered page. Pass true as a second argument to restore immediately. |

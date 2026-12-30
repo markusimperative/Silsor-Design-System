@@ -85,7 +85,7 @@
     const percent = Math.round(reader.scale * 100);
     $('current').textContent = 'Page ' + (order.indexOf(key) + 1) + ' of ' + order.length;
     $('words').textContent = [...pages.get(key).querySelectorAll('h2,p')]
-      .reduce((n, node) => n + node.textContent.trim().split(/\s+/).length, 0) + ' words';
+      .reduce((n, node) => n + (node.textContent.match(/\S+/g)?.length || 0), 0) + ' words';
     $('zoom').querySelector('span').textContent = percent + '%';
     $('zoom').setAttribute('aria-label', 'Zoom, ' + percent + '%');
     if (!$('factor').matches(':active')) $('factor').value = percent;
@@ -147,6 +147,7 @@
     if (!term) reveal(rows.get(choice.key));
   };
   view.addEventListener('ss-reading', readingState);
+  view.addEventListener('input', readingState);
   numberPages();
   readingState();
   selectionState();
@@ -213,6 +214,9 @@
   $('preview').onclick = () => {
     const page = pages.get(reader.current);
     const copy = page.cloneNode(true);
+    copy.querySelectorAll('[contenteditable], [tabindex]').forEach(node => {
+      for (const attr of ['contenteditable', 'tabindex', 'role', 'data-inspected', 'aria-label']) node.removeAttribute(attr);
+    });
     copy.removeAttribute('data-key');
     $('previewTitle').textContent = page.querySelector('h2').textContent;
     $('proof').querySelector('[data-ss-destination]').replaceChildren(copy);

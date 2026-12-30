@@ -47,6 +47,19 @@ margins.addEventListener('ss-change', ({detail}) => {
 
 Use direct child buttons with exactly one active choice. Give each tab and panel a unique ID. Respect the panel's `hidden` attribute in your CSS. Panels stay mounted so local state survives switching.
 
+## Size to the labels
+
+The default keeps all choices equally wide. For a short label beside a longer one, add `data-sizing="content"` to the group or tablist. The choices share any extra space. The same keyboard and drag interactions work in both directions of text.
+
+```html
+<div class="ss-segmented" role="group" aria-label="View" data-sizing="content">
+  <button type="button" aria-pressed="true">List</button>
+  <button type="button" aria-pressed="false">Thumbnails</button>
+</div>
+```
+
+Keep the choices on a single row. The thumb follows the actual button centres, stretching briefly as it slides. Label colours follow the thumb. A change of direction carries its current speed into the next movement. A resize remeasures the targets without changing the selection. The preview position still counts choices, so `0.5` is halfway between the first two centres even when the buttons have different widths.
+
 ## Lifecycle
 
 Controls mount automatically on document readiness. Use `Silsor.mountSegments(container)` after inserting new controls. Repeated mounting is safe. For programmatic selection use `Silsor.segmented(element).select(1)`. Call `.destroy()` on that controller before removing the control or replacing its buttons, then mount again if needed.
@@ -55,6 +68,8 @@ Controls mount automatically on document readiness. Use `Silsor.mountSegments(co
 
 - Click a choice or use Left, Right, Home and End. Selection skips disabled buttons and stops at the ends. Tabs keep one tab stop. A button group keeps each button keyboard accessible.
 - Drag from the active choice. The thumb and preview follow the pointer. The selected value stays unchanged until release. Escape, losing pointer capture or releasing well outside the control restores the original choice.
+- Inside a popover, press Escape during a drag. The current choice keeps focus. Press Escape again to dismiss the popover.
+- Resize a content-sized group while changing choices. At rest, the thumb should match the full width and position of the chosen button.
 - Reverse a choice during a slide. The next movement begins where the previous movement left off.
 - With system reduced motion or `<html data-motion="reduced">`, choices settle immediately. The thumb still tracks a direct drag.
 - With short labels the control is 38 px high. Verify longer labels at the narrowest supported width. Allow enough space for every choice.

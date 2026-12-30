@@ -2,9 +2,13 @@
 
 A small set of browser controls for document interfaces. Drag a switch to preview margins, open a panel without moving the page, or watch a duplicate emerge from its source.
 
-[Try the catalogue](https://markusimperative.github.io/Silsor-Design-System/) · [Run browser checks](https://markusimperative.github.io/Silsor-Design-System/tests/) · [Interaction principles](PRINCIPLES.md) · [Guidance for coding agents](AGENTS.md)
+[Coverage and limitations](COVERAGE.md) · [Try the catalogue](https://markusimperative.github.io/Silsor-Design-System/) · [Run browser checks](https://markusimperative.github.io/Silsor-Design-System/tests/) · [Interaction principles](PRINCIPLES.md) · [Guidance for coding agents](AGENTS.md)
 
 ![Pages, Navigation and margin controls around an illustrated sample page](catalogue/preview.png)
+
+## New in 1.1
+
+Try [labels of different widths](index.html#segments), expand Shape in the [Edit panel](index.html#panels), or [duplicate a cover](index.html#collections). Appearance lets you try [keyboard, touch and automatic layouts](docs/input.md). The [change log](CHANGELOG.md) covers the upgrade.
 
 ## Start in a minute
 
@@ -40,6 +44,8 @@ Copy the [ui](ui/) folder and [LICENSE](LICENSE) into your project. Load the fou
 | Task | Guide | Files in `ui/` |
 | --- | --- | --- |
 | Set colour, type, spacing and timing | [Foundations](docs/controls.md#foundations) | [foundations.css](ui/foundations.css) |
+| Draw an icon or choose a size | [Icons](docs/icons.md) | [foundations.css](ui/foundations.css) |
+| Follow the last input method and control keyboard focus | [Input and focus](docs/input.md) | [input.js](ui/input.js) and [controls.css](ui/controls.css) |
 | Use a button, input, switch or range | [Controls](docs/controls.md) | [controls.css](ui/controls.css) |
 | Switch a panel or select a value | [Segmented control](docs/segmented.md) | [segmented.css](ui/segmented.css) and [segmented.js](ui/segmented.js) |
 | Open a side panel or anchored popover | [Panels](docs/panels.md) | [panels.css](ui/panels.css) and [panels.js](ui/panels.js) |
@@ -51,7 +57,7 @@ The JavaScript loads as classic scripts. It shares a single `window.Silsor` name
 ## Change and verify
 
 1. Edit the control in `ui/`. Use the same control in [index.html](index.html). The [catalogue](catalogue/) folder holds example content and page styling.
-2. Update the corresponding guide and add a focused check to [tests/checks.js](tests/checks.js).
+2. Update the [coverage index](COVERAGE.md) and corresponding guide. Add a focused check to [tests/checks.js](tests/checks.js).
 3. Open [tests/index.html](tests/index.html). The checks run on load and report failures individually. Try the [manual checks](docs/motion.md#manual-checks) with a keyboard and a touch screen.
 4. For a release, review the public files, update the version label and [change log](CHANGELOG.md), and tag the tested commit. Consumers can keep using an earlier tag. The live catalogue follows the root of `main`.
 

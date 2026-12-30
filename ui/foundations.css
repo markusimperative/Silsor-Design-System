@@ -1,43 +1,135 @@
-/* Silsor Design System. Set data-tone and data-accent on the document element.
-   Names describe roles, so a change of accent never recolors the paper. */
+/* Public interface roles. Apply the theme to the root and keep paper colours independent. */
 :root {
   color-scheme: light dark;
-  --ss-action: light-dark(#215bc9, #91b8ff);
+  --ss-blue: light-dark(#215bc9, #91b8ff);
+  --ss-violet: light-dark(#6942be, #bda4ff);
+  --ss-rose: light-dark(#b02f62, #ff9ebe);
+  --ss-amber: light-dark(#99520f, #ffbd73);
+  --ss-green: light-dark(#177053, #77dbb5);
+  --ss-slate: light-dark(#475e7a, #b0c1db);
+  --ss-action: var(--ss-blue);
   --ss-on-action: light-dark(#fff, #101d33);
-  --ss-surface: light-dark(#fff, #1b2533);
+  --ss-edge: light-dark(#0a1e43, #edf2fb);
   --ss-title: light-dark(#111f39, #edf2fb);
+  --ss-ink: light-dark(#19263c, #e0e9fa);
+  --ss-body: light-dark(#26364b, #d6deed);
   --ss-secondary: light-dark(#394d68, #bdcbe1);
+  --ss-muted: light-dark(#53647c, #a2b3cd);
   --ss-line: light-dark(#d5deeb, #35435b);
-  --ss-line-strong: light-dark(#778ba7, #8294ac);
+  --ss-line-strong: light-dark(#7c8da7, #8294ac);
+  --ss-surface: light-dark(#fff, #1b2533);
+  --ss-panel: light-dark(#fcfdff, #17212f);
+  --ss-bar: light-dark(#fff, #131c2b);
+  --ss-raised: light-dark(#fff, #253244);
   --ss-page: color-mix(in srgb, var(--ss-action) 4%, light-dark(#f7f9fc, #0d141e));
-  --ss-quiet: light-dark(color-mix(in srgb, var(--ss-action) 8%, var(--ss-surface)), color-mix(in srgb, var(--ss-action) 14%, var(--ss-surface)));
-  --ss-accent-ink: color-mix(in srgb, var(--ss-action) 84%, var(--ss-title));
-  --ss-ring: var(--ss-action);
-  --ss-shadow: 0 2px 5px #10264808, 0 8px 26px #162c5410;
+  --ss-soft: light-dark(color-mix(in srgb, var(--ss-action) 5%, var(--ss-surface)), color-mix(in oklab, var(--ss-action) 8%, var(--ss-surface)));
+  --ss-quiet: light-dark(color-mix(in srgb, var(--ss-action) 8%, var(--ss-surface)), color-mix(in oklab, var(--ss-action) 12%, var(--ss-surface)));
+  --ss-accent: light-dark(color-mix(in srgb, var(--ss-action) 14%, var(--ss-surface)), color-mix(in oklab, var(--ss-action) 21%, var(--ss-surface)));
+  --ss-accent-ink: light-dark(color-mix(in srgb, var(--ss-action) 82%, var(--ss-edge)), color-mix(in oklab, var(--ss-action) 71%, var(--ss-title)));
+  --ss-accent-border: light-dark(color-mix(in srgb, var(--ss-action) 76%, var(--ss-surface)), color-mix(in oklab, var(--ss-action) 65%, var(--ss-surface)));
+  --ss-selection: light-dark(color-mix(in srgb, var(--ss-action) 26%, var(--ss-surface)), color-mix(in oklab, var(--ss-action) 39%, var(--ss-surface)));
+  --ss-selection-ink: light-dark(#0b182c, #edf2fb);
+  --ss-ring: light-dark(color-mix(in srgb, var(--ss-action) 88%, var(--ss-edge)), var(--ss-action));
+  --ss-protected: light-dark(#ffe8c7, #503a23);
+  --ss-protected-ink: light-dark(#774509, #ffd594);
+  --ss-error: light-dark(#a43031, #ffb5af);
+  --ss-success: light-dark(#16663d, #87dcad);
+  --ss-shadow-thumb: 0 1px 3px light-dark(#162c5426, #0004);
+  --ss-shadow-panel: 0 2px 6px light-dark(#18345606, #0002), 0 12px 38px light-dark(#20468008, #0001);
+  --ss-shadow-popover: 0 2px 5px light-dark(#0a214208, #0002), 0 12px 34px light-dark(#0a21421f, #0004);
+  --ss-shadow: var(--ss-shadow-panel);
+
   --ss-font: "Segoe UI", system-ui, sans-serif;
   --ss-reading: Georgia, "Times New Roman", serif;
+  --ss-text-small: 12px;
+  --ss-text-control: 13px;
+  --ss-text-body: 14px;
+  --ss-text-reading: 16px;
+  --ss-text-heading: 28px;
+  --ss-weight-medium: 500;
+  --ss-weight-strong: 600;
+  --ss-leading-control: 1.35;
+  --ss-leading-body: 1.55;
+  --ss-space-1: 4px;
+  --ss-space-2: 8px;
+  --ss-space-3: 12px;
+  --ss-space-4: 16px;
+  --ss-space-6: 24px;
+  --ss-gap: var(--ss-space-2);
+  --ss-radius-group: 10px;
+  --ss-radius-thumb: 7px;
   --ss-radius: 8px;
   --ss-radius-panel: 14px;
-  --ss-gap: 8px;
   --ss-panel-width: 200px;
+  --ss-target: 36px;
+  --ss-icon-small: 16px;
+  --ss-icon-size: 18px;
+  --ss-icon-large: 20px;
+  --ss-icon-stroke: 1.7;
+
+  /* CSS timings. Distance-dependent and multi-stage paths live beside their keyframes. */
   --ss-ease: cubic-bezier(.28, 0, .2, 1);
+  --ss-enter: ease-out;
+  --ss-exit: ease-in;
   --ss-feedback: 145ms;
   --ss-slide: 170ms;
   --ss-preview: 270ms;
+  --ss-panel-in: 220ms;
+  --ss-panel-out: 160ms;
+  --ss-panel-fade-out: 150ms;
 }
 :root[data-tone="light"] { color-scheme: light; }
 :root[data-tone="dark"] { color-scheme: dark; }
-:root[data-accent="violet"] { --ss-action: light-dark(#6942be, #bda4ff); }
-:root[data-accent="rose"]   { --ss-action: light-dark(#b02f62, #ff9ebe); }
-:root[data-accent="amber"]  { --ss-action: light-dark(#99520f, #ffbd73); }
-:root[data-accent="green"]  { --ss-action: light-dark(#177053, #77dbb5); }
-:root[data-accent="slate"]  { --ss-action: light-dark(#475e7a, #b0c1db); }
+:root[data-accent="violet"] { --ss-action: var(--ss-violet); }
+:root[data-accent="rose"]   { --ss-action: var(--ss-rose); }
+:root[data-accent="amber"]  { --ss-action: var(--ss-amber); }
+:root[data-accent="green"]  { --ss-action: var(--ss-green); }
+:root[data-accent="slate"]  { --ss-action: var(--ss-slate); }
 
 :root[data-motion="reduced"] {
-  --ss-feedback: 0ms;
-  --ss-slide: 0ms;
-  --ss-preview: 0ms;
+  --ss-feedback: 0ms; --ss-slide: 0ms; --ss-preview: 0ms;
+  --ss-panel-in: 0ms; --ss-panel-out: 0ms; --ss-panel-fade-out: 0ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --ss-feedback: 0ms; --ss-slide: 0ms; --ss-preview: 0ms; }
+  :root {
+    --ss-feedback: 0ms; --ss-slide: 0ms; --ss-preview: 0ms;
+    --ss-panel-in: 0ms; --ss-panel-out: 0ms; --ss-panel-fade-out: 0ms;
+  }
+}
+
+/* Inline 24-unit artwork inherits its control's state and text colour. */
+.ss-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--ss-icon-size);
+  height: var(--ss-icon-size);
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ss-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ss-icon[data-size="small"] { --ss-icon-size: var(--ss-icon-small); }
+.ss-icon[data-size="large"] { --ss-icon-size: var(--ss-icon-large); }
+:is(.ss-input, .ss-text)::selection { background: var(--ss-selection); color: var(--ss-selection-ink); }
+
+/* Optional input.js. Leave text editing, native controls and forced colours intact. */
+@media (forced-colors: none) {
+  :root[data-ss-input]:not([data-ss-input="keyboard"]) :is(.ss-button, .ss-switch, .ss-range, .ss-segmented > button, .ss-action):focus {
+    outline: none;
+  }
+  :root[data-ss-input="keyboard"] :is(.ss-button, .ss-switch, .ss-range, .ss-segmented > button, .ss-action):focus {
+    outline: 2px solid var(--ss-ring);
+    outline-offset: 2px;
+  }
+  :root[data-ss-input="keyboard"] .ss-segmented > button:focus { outline-offset: -2px; }
+  :root[data-ss-input="keyboard"][data-ss-focus="subtle"] :is(.ss-button, .ss-switch, .ss-range, .ss-segmented > button, .ss-action):focus {
+    outline: none;
+    box-shadow: inset 0 -3px var(--ss-ring);
+  }
+  :root[data-ss-input="keyboard"][data-ss-focus="subtle"] :is(.ss-button[data-style="primary"], .ss-switch:checked):focus {
+    box-shadow: inset 0 -3px var(--ss-on-action);
+  }
 }

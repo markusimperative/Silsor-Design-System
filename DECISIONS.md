@@ -11,6 +11,13 @@ Record the reason for a decision when reversing it could change how someone work
 | Use native controls for ordinary actions | Labels, focus and keyboard operation remain familiar. | Tab to each control, check its name, then activate it without a pointer. |
 | Keep examples independent | A developer can inspect, reuse and test a component offline using ordinary files. | Open the catalogue and checks from a fresh copy without network access. |
 
+## Interruption and continuity
+
+- A gesture gets the first Escape. A second Escape can dismiss the host. A single key should reverse one decision.
+- Filtering and removal share a focus rule. Search the previous order for an enabled neighbour, favouring the next item at equal distance. Respect an explicit focus target set by the host.
+- A cover identifies the moving object. Keep its original title readable during separation. Only the new title appears at the destination.
+- The active input and the preferred layout are independent. Delay layout changes until release. A keyboard user retains a visible focus cue even in a touch layout.
+
 ## Keeping the library small
 
 A new pattern belongs here when it solves a recurring problem independently of an application's data model. A specialised workflow can demonstrate a pattern using fictional content. Its application logic stays with the application. When a change fits an existing control, extend its example and tests before adding another abstraction.

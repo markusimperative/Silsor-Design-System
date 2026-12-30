@@ -1,4 +1,4 @@
-/* Equal steps keep the thumb and labels aligned at every container width. */
+/* Use equal tracks by default. Content-sized tracks share any spare space. */
 .ss-segmented {
   display: grid;
   grid-auto-flow: column;
@@ -10,7 +10,7 @@
   min-width: 0;
   padding: 3px;
   border: 1px solid var(--ss-line);
-  border-radius: 10px;
+  border-radius: calc(var(--ss-radius-thumb, 7px) + 3px);
   background: var(--ss-page);
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -27,12 +27,19 @@
   padding: 2px 4px;
   gap: 5px;
   border: none;
-  border-radius: 7px;
-  font: 500 13px/1.2 "Segoe UI", sans-serif;
+  border-radius: var(--ss-radius-thumb, 7px);
+  font: var(--ss-weight-medium, 500) var(--ss-text-control, 13px)/1.2 var(--ss-font);
   color: var(--ss-secondary);
   background: transparent;
   cursor: pointer;
 }
+
+.ss-segmented[data-sizing="content"] {
+  grid-auto-columns: auto;
+  justify-content: stretch;
+}
+
+.ss-segmented[data-sizing="content"] > button { padding-inline: 8px; }
 
 .ss-segmented > button:is([aria-selected="true"], [aria-pressed="true"]) {
   color: var(--ss-accent-ink);
@@ -41,28 +48,26 @@
 .ss-segmented[data-ss-ready]::before,
 .ss-segmented:not([data-ss-ready]) > button:is([aria-selected="true"], [aria-pressed="true"]) {
   background: var(--ss-surface);
-  box-shadow: inset 0 0 0 1px var(--ss-line), 0 1px 3px rgb(22 44 84 / 15%);
+  box-shadow: inset 0 0 0 1px var(--ss-line), var(--ss-shadow-thumb, 0 1px 3px rgb(22 44 84 / 15%));
 }
 
 .ss-segmented[data-ss-ready]::before {
-  /* Step includes the 2px gap. Subtract the gap after division. */
-  --step: calc((100% - 4px) / var(--ss-count));
   content: "";
   position: absolute;
   z-index: -1;
   pointer-events: none;
   inset-block: 3px;
-  inset-inline-start: calc(3px + var(--step) * var(--ss-position));
-  width: calc(var(--step) - 2px);
-  border-radius: 7px;
+  inset-inline-start: var(--ss-thumb-start);
+  width: var(--ss-thumb-width);
+  border-radius: var(--ss-radius-thumb, 7px);
 }
 
 .ss-segmented[data-ss-ready] > button {
-  color: color-mix(in srgb, var(--ss-accent-ink) var(--ss-ink), var(--ss-secondary));
+  color: color-mix(in srgb, var(--ss-accent-ink) var(--ss-label-mix), var(--ss-secondary));
 }
 
 @media (hover: hover) {
-  .ss-segmented:not([data-ss-dragging]) > button:enabled:hover:is([aria-pressed="false"], [aria-selected="false"]) {
+  .ss-segmented:not([data-ss-dragging], [data-ss-sliding]) > button:enabled:hover:is([aria-pressed="false"], [aria-selected="false"]) {
     color: var(--ss-title);
   }
 }

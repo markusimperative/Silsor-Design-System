@@ -4,6 +4,11 @@
   isolation: isolate;
 }
 
+/* Item layout rules such as display: grid must not override filtering. */
+.ss-collection > [data-key][hidden] { display: none !important; }
+
+:where(.ss-collection > [data-key] > span[data-ss-cover]) { display: inline-block; }
+
 .ss-collection > .ss-departure,
 .ss-collection > .ss-division {
   position: absolute !important;
@@ -19,5 +24,5 @@
 .ss-collection > .ss-division {
   z-index: -1;
   background: var(--ss-surface, Canvas);
-  border-radius: 12px;
+  border-radius: var(--ss-radius-panel, 12px);
 }

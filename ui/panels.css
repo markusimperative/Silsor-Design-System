@@ -9,17 +9,41 @@
   background: var(--ss-surface);
   box-shadow: var(--ss-shadow);
   opacity: 0;
-  transition: opacity var(--ss-feedback, 145ms) ease-out, translate var(--ss-slide, 170ms) var(--ss-ease, ease-out);
 }
 
 .ss-panel {
+  --ss-direction: -1;
   width: var(--ss-panel-width, 200px);
   max-width: 100%;
   align-self: start;
-  translate: -9px 0;
+  translate: calc(9px * var(--ss-direction)) 0;
+  transition: opacity var(--ss-panel-in, 220ms) ease-out,
+    translate var(--ss-panel-in, 220ms) ease-out,
+    height var(--ss-fit-time, 0s) var(--ss-ease, ease-out);
 }
 
-.ss-panel[data-side="right"] { translate: 9px 0; }
+.ss-panel[data-side="right"] { --ss-direction: 1; }
+.ss-panel:where([inert]) {
+  translate: calc(10px * var(--ss-direction)) 0;
+  transition: opacity var(--ss-panel-fade-out, 150ms) ease-in,
+    translate var(--ss-panel-out, 160ms) ease-in,
+    height var(--ss-fit-time, 0s) var(--ss-ease, ease-out);
+}
+
+.ss-panel[data-ss-adaptive] {
+  --ss-limit: var(--ss-panel-max, calc(100dvh - 32px));
+  height: min(var(--ss-fit), var(--ss-limit));
+  max-height: var(--ss-limit);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.ss-panel[data-ss-adaptive]:is(:hover, :focus-within) {
+  scrollbar-color: var(--ss-action) transparent;
+}
+.ss-panel[data-ss-adaptive] > :only-child:where(:not([hidden])) { display: flow-root; }
 
 .ss-popover {
   position: fixed;
@@ -31,6 +55,8 @@
   overflow: auto;
   overscroll-behavior: contain;
   translate: 0 -4px;
+  box-shadow: var(--ss-shadow-popover, var(--ss-shadow));
+  transition: opacity var(--ss-feedback, 145ms) ease-out, translate var(--ss-slide, 170ms) var(--ss-ease, ease-out);
 }
 
 .ss-popover[data-above] { translate: 0 4px; }

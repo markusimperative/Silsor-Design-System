@@ -1,14 +1,14 @@
 /* Use these classes directly on native elements. */
 .ss-button, .ss-input {
   box-sizing: border-box;
-  min-height: 36px;
+  min-height: var(--ss-target);
   min-width: 0;
   padding: 6px 12px;
   border: 1px solid var(--ss-line);
   border-radius: var(--ss-radius);
   background: var(--ss-surface);
   color: var(--ss-title);
-  font: 500 13px/1.35 var(--ss-font);
+  font: var(--ss-weight-medium) var(--ss-text-control)/var(--ss-leading-control) var(--ss-font);
   transition: background-color var(--ss-feedback), color var(--ss-feedback),
     border-color var(--ss-feedback), box-shadow var(--ss-feedback);
 }
@@ -21,7 +21,7 @@
   cursor: pointer;
 }
 .ss-button[data-style="quiet"] { border-color: transparent; background: transparent; }
-.ss-button[data-style="icon"] { padding: 0; width: 36px; border-color: transparent; background: transparent; }
+.ss-button[data-style="icon"] { padding: 0; width: var(--ss-target); border-color: transparent; background: transparent; }
 .ss-button:is(:enabled:hover, a:hover, [aria-pressed="true"], [aria-expanded="true"]) {
   background: var(--ss-quiet);
   color: var(--ss-accent-ink);
@@ -31,7 +31,7 @@
   background: var(--ss-action);
   border-color: transparent;
   color: var(--ss-on-action);
-  font-weight: 600;
+  font-weight: var(--ss-weight-strong);
 }
 .ss-button[data-style="primary"]:is(:enabled,a):hover {
   background: color-mix(in srgb, var(--ss-action) 87%, var(--ss-title));
@@ -44,6 +44,13 @@
   max-width: 100%;
 }
 .ss-input:focus { border-color: var(--ss-action); }
+.ss-input[aria-invalid="true"] { border-color: var(--ss-error); }
+.ss-button[aria-pressed="mixed"] {
+  background: var(--ss-soft);
+  border-color: var(--ss-accent-border);
+  color: var(--ss-accent-ink);
+  border-style: dashed;
+}
 .ss-button:disabled, .ss-input:disabled, .ss-switch:disabled { opacity: .48; cursor: default; }
 .ss-switch {
   appearance: none;
@@ -82,4 +89,10 @@
   .ss-switch::before { display: none; }
   .ss-button:is([aria-pressed="true"],[aria-expanded="true"]) { border-color: Highlight; }
   .ss-button:disabled, .ss-input:disabled { color: GrayText; opacity: 1; }
+}
+
+/* The parent owns the hit area. Keep actions reachable in the tab order. */
+.ss-reveal { transition: opacity var(--ss-feedback) var(--ss-enter); }
+:root[data-ss-layout="desktop"] :not(:hover, :focus-within, [data-ss-show]) > .ss-reveal:not(:focus-within, [aria-expanded="true"], [aria-pressed="true"]) {
+  opacity: 0;
 }

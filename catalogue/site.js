@@ -4,7 +4,34 @@
   const byId = id => document.getElementById(id);
   const all = selector => [...document.querySelectorAll(selector)];
   const root = document.documentElement;
-  const { segmented, reflow } = window.Silsor;
+  const { segmented, reflow, input } = window.Silsor;
+
+  // Keep the guides beside the installed version when opened from disk.
+  if (location.protocol === 'file:') {
+    const repository = 'https://github.com/markusimperative/Silsor-Design-System/blob/main/';
+    for (const link of all('a[href]')) {
+      if (link.href.startsWith(repository)) link.href = link.href.slice(repository.length);
+    }
+  }
+
+  function showInput({method, layout, focus, mode}) {
+    const labels = {mouse: 'Mouse', touch: 'Touch', pen: 'Pen', keyboard: 'Keyboard'};
+    byId('method').textContent = labels[method];
+    byId('layout').textContent = layout === 'touch' ? 'Always visible' : 'On hover or focus';
+    byId('cue').textContent = focus === 'ring' ? 'Outline' : 'Underline';
+    byId('inputMode').value = mode;
+    byId('focusRing').checked = focus === 'ring';
+  }
+  showInput(input.state);
+  document.addEventListener('ss-input-change', e => showInput(e.detail));
+  byId('inputMode').onchange = e => input.configure({mode: e.target.value});
+  byId('focusRing').onchange = e => input.configure({focus: e.target.checked ? 'ring' : 'subtle'});
+  byId('pin').onclick = e => {
+    const pin = e.currentTarget;
+    const wasPinned = pin.getAttribute('aria-pressed') === 'true';
+    pin.setAttribute('aria-pressed', String(!wasPinned));
+    pin.textContent = wasPinned ? 'Pin' : 'Unpin';
+  };
 
   byId('tone').addEventListener('ss-change', ({detail}) => {
     root.dataset.tone = ['light', 'dark', 'system'][detail.index];
@@ -98,6 +125,10 @@
   const image = document.querySelector('.panel-play figure img');
   const title = document.querySelector('.panel-play figcaption');
   byId('titleSwitch').onchange = e => { title.style.visibility = e.target.checked ? 'visible' : 'hidden'; };
+  byId('rounding').oninput = e => {
+    image.style.borderRadius = e.target.value + 'px';
+    byId('roundingValue').value = e.target.value + ' px';
+  };
   byId('opacity').oninput = e => {
     image.style.opacity = e.target.value / 100;
     byId('opacityValue').value = e.target.value + '%';
@@ -160,7 +191,16 @@
 
   // Each snippet is a small example for the files in ui/.
   const examples = {
+    icons: [],
+    input: [
+      '<script defer src="ui/input.js"></script>',
+      '<div>',
+      '  Inland trail',
+      '  <button class="ss-button ss-reveal" type="button">Pin</button>',
+      '</div>'
+    ],
     segments: [
+      '<!-- Add data-sizing="content" for unequal choices. -->',
       '<div class="ss-segmented" role="group" aria-label="Margins" id="margins">',
       '  <button type="button" aria-pressed="false">Narrow</button>',
       '  <button type="button" aria-pressed="true">Normal</button>',
@@ -178,15 +218,21 @@
     ],
     panels: [
       '<button type="button" class="ss-button" data-ss-toggle',
+      '        aria-controls="edit" aria-expanded="true">Edit</button>',
+      '<aside id="edit" class="ss-panel" data-side="right" data-ss-adaptive aria-label="Edit">',
+      '  <div><details><summary>Shape</summary>Corner options</details></div>',
+      '</aside>',
+      '<button type="button" class="ss-button" data-ss-toggle',
       '        aria-controls="options" aria-expanded="false">Options</button>',
       '<div id="options" class="ss-popover" role="dialog" aria-label="Options" hidden>',
       '  <button type="button" class="ss-button" data-ss-close>Done</button>',
       '</div>'
     ],
     collections: [
+      '<!-- Keep data-ss-cover on the moving part. -->',
       '<div class="ss-collection" id="pages">',
-      '  <div data-key="1">Coastal light</div>',
-      '  <div data-key="2">Inland trail</div>',
+      '  <div data-key="1"><span data-ss-cover>01</span> <strong>Coastal light</strong></div>',
+      '  <div data-key="2"><span data-ss-cover>02</span> <strong>Inland trail</strong></div>',
       '</div>',
       '<button type="button" id="sort">Reverse order</button>',
       '<script>',
@@ -203,9 +249,32 @@
     start: [
       '<link rel="stylesheet" href="ui/foundations.css">',
       ...['controls','segmented','panels','collection'].map(name => '<link rel="stylesheet" href="ui/' + name + '.css">'),
-      ...['segmented','panels','collection'].map(name => '<script defer src="ui/' + name + '.js"></script>')
+      ...['input','segmented','panels','collection'].map(name => '<script defer src="ui/' + name + '.js"></script>')
     ]
   };
+  function selectIcon(button) {
+    for (const choice of all('[data-symbol]')) choice.setAttribute('aria-pressed', String(choice === button));
+    const sizes = document.querySelector('.icon-sizes');
+    const glyph = button.querySelector('svg');
+    sizes.replaceChildren();
+    for (const size of ['small', 'default', 'large']) {
+      const sample = document.createElement('span');
+      const svg = glyph.cloneNode(true);
+      if (size !== 'default') svg.dataset.size = size;
+      sizes.appendChild(sample).append(svg);
+      sample.append(' ' + svg.getBoundingClientRect().width + ' px');
+    }
+    const example = document.querySelector('[data-example="icons"]');
+    examples.icons = [
+      '<button class="ss-button" data-style="icon" type="button" aria-label="' + button.dataset.symbol + '">',
+      '  ' + glyph.outerHTML,
+      '</button>'
+    ];
+    example.querySelector('code').textContent = examples.icons.join('\n');
+    example.querySelector('[data-copy]').textContent = 'Copy';
+  }
+  for (const icon of all('[data-symbol]')) icon.onclick = () => selectIcon(icon);
+  selectIcon(document.querySelector('[data-symbol]'));
   for (const example of all('[data-example]')) {
     const code = example.querySelector('code');
     const copy = example.querySelector('button');

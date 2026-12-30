@@ -5,6 +5,24 @@
   const mounted = new WeakSet();
   const selector = 'button[type="button"][data-ss-toggle][aria-controls]';
 
+  function fitContent(panel) {
+    // Measure the natural height of the one inner wrapper. Its size stays
+    // independent of the animated panel, even when the panel has to scroll.
+    const body = panel.firstElementChild;
+    if (!body || body.nextElementSibling) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (!panel.offsetWidth) return;
+      const css = getComputedStyle(panel);
+      const inset = parseFloat(css.paddingTop) + parseFloat(css.paddingBottom)
+        + parseFloat(css.borderTopWidth) + parseFloat(css.borderBottomWidth);
+      const height = entry.borderBoxSize[0].blockSize + inset;
+      const distance = Math.abs(height - panel.getBoundingClientRect().height);
+      panel.style.setProperty('--ss-fit-time', Math.min(320, 220 + distance * .23) + 'ms');
+      panel.style.setProperty('--ss-fit', height + 'px');
+    });
+    observer.observe(body, { box: 'border-box' });
+  }
+
   function position(button, surface) {
     const gap = 8, edge = 10;
     const { top, bottom, right } = button.getBoundingClientRect();
@@ -33,7 +51,7 @@
       button.setAttribute('aria-haspopup', 'dialog');
       if (!surface.hasAttribute('tabindex')) surface.tabIndex = -1;
       if (topLayer) surface.setAttribute('popover', 'manual');
-    }
+    } else if (surface.hasAttribute('data-ss-adaptive')) fitContent(surface);
 
     function watch() {
       const events = new AbortController();
@@ -64,6 +82,8 @@
 
     function escape(event) {
       if (!open || event.defaultPrevented || event.isComposing || event.key !== 'Escape') return;
+      // An open popover inside a panel gets the first chance to close.
+      if (!floating && event.target.closest?.('.ss-popover[data-ss-open]')) return;
       event.preventDefault();
       setOpen(false, true);
     }
@@ -74,6 +94,7 @@
       button.setAttribute('aria-expanded', String(open));
       watching?.abort();
       if (open) {
+        const reversing = !surface.hidden && surface.inert;
         surface.hidden = false;
         surface.inert = false;
         if (topLayer && !surface.matches(':popover-open')) surface.showPopover();
@@ -83,7 +104,7 @@
         }
         // Establish the starting position only on entry. Reversals resume
         // from the live CSS transition without resetting the surface.
-        surface.getBoundingClientRect();
+        if (!reversing) surface.getBoundingClientRect();
         surface.setAttribute('data-ss-open', '');
         if (floating) (surface.querySelector('[autofocus]') || surface).focus({ preventScroll: true });
         return;
@@ -96,6 +117,7 @@
       if (turn !== revision) return;
       if (topLayer && surface.matches(':popover-open')) surface.hidePopover();
       surface.hidden = true;
+      if (surface.hasAttribute('data-ss-adaptive')) surface.style.removeProperty('--ss-fit');
     }
 
     button.addEventListener('click', () => setOpen(!open, open));

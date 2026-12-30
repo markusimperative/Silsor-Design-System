@@ -1,0 +1,43 @@
+/* Silsor Design System. Set data-tone and data-accent on the document element.
+   Names describe roles, so a change of accent never recolors the paper. */
+:root {
+  color-scheme: light dark;
+  --ss-action: light-dark(#215bc9, #91b8ff);
+  --ss-on-action: light-dark(#fff, #101d33);
+  --ss-surface: light-dark(#fff, #1b2533);
+  --ss-title: light-dark(#111f39, #edf2fb);
+  --ss-secondary: light-dark(#394d68, #bdcbe1);
+  --ss-line: light-dark(#d5deeb, #35435b);
+  --ss-line-strong: light-dark(#778ba7, #8294ac);
+  --ss-page: color-mix(in srgb, var(--ss-action) 4%, light-dark(#f7f9fc, #0d141e));
+  --ss-quiet: light-dark(color-mix(in srgb, var(--ss-action) 8%, var(--ss-surface)), color-mix(in srgb, var(--ss-action) 14%, var(--ss-surface)));
+  --ss-accent-ink: color-mix(in srgb, var(--ss-action) 84%, var(--ss-title));
+  --ss-ring: var(--ss-action);
+  --ss-shadow: 0 2px 5px #10264808, 0 8px 26px #162c5410;
+  --ss-font: "Segoe UI", system-ui, sans-serif;
+  --ss-reading: Georgia, "Times New Roman", serif;
+  --ss-radius: 8px;
+  --ss-radius-panel: 14px;
+  --ss-gap: 8px;
+  --ss-panel-width: 200px;
+  --ss-ease: cubic-bezier(.28, 0, .2, 1);
+  --ss-feedback: 145ms;
+  --ss-slide: 170ms;
+  --ss-preview: 270ms;
+}
+:root[data-tone="light"] { color-scheme: light; }
+:root[data-tone="dark"] { color-scheme: dark; }
+:root[data-accent="violet"] { --ss-action: light-dark(#6942be, #bda4ff); }
+:root[data-accent="rose"]   { --ss-action: light-dark(#b02f62, #ff9ebe); }
+:root[data-accent="amber"]  { --ss-action: light-dark(#99520f, #ffbd73); }
+:root[data-accent="green"]  { --ss-action: light-dark(#177053, #77dbb5); }
+:root[data-accent="slate"]  { --ss-action: light-dark(#475e7a, #b0c1db); }
+
+:root[data-motion="reduced"] {
+  --ss-feedback: 0ms;
+  --ss-slide: 0ms;
+  --ss-preview: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ss-feedback: 0ms; --ss-slide: 0ms; --ss-preview: 0ms; }
+}

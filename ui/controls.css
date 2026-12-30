@@ -1,0 +1,85 @@
+/* Use these classes directly on native elements. */
+.ss-button, .ss-input {
+  box-sizing: border-box;
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius);
+  background: var(--ss-surface);
+  color: var(--ss-title);
+  font: 500 13px/1.35 var(--ss-font);
+  transition: background-color var(--ss-feedback), color var(--ss-feedback),
+    border-color var(--ss-feedback), box-shadow var(--ss-feedback);
+}
+.ss-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ss-gap);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ss-button[data-style="quiet"] { border-color: transparent; background: transparent; }
+.ss-button[data-style="icon"] { padding: 0; width: 36px; border-color: transparent; background: transparent; }
+.ss-button:is(:enabled:hover, a:hover, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--ss-quiet);
+  color: var(--ss-accent-ink);
+  border-color: var(--ss-line);
+}
+.ss-button[data-style="primary"] {
+  background: var(--ss-action);
+  border-color: transparent;
+  color: var(--ss-on-action);
+  font-weight: 600;
+}
+.ss-button[data-style="primary"]:is(:enabled,a):hover {
+  background: color-mix(in srgb, var(--ss-action) 87%, var(--ss-title));
+}
+.ss-button:enabled:active { box-shadow: inset 0 0 0 2px var(--ss-line); }
+.ss-input {
+  border-color: var(--ss-line-strong);
+  padding-inline: 10px;
+  font-weight: 400;
+  max-width: 100%;
+}
+.ss-input:focus { border-color: var(--ss-action); }
+.ss-button:disabled, .ss-input:disabled, .ss-switch:disabled { opacity: .48; cursor: default; }
+.ss-switch {
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  width: 34px;
+  height: 20px;
+  flex: none;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-secondary);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color var(--ss-feedback), border-color var(--ss-feedback);
+}
+.ss-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--ss-secondary);
+  border-radius: 50%;
+  transition: inset-inline-start var(--ss-slide) var(--ss-ease), background-color var(--ss-feedback);
+}
+.ss-switch:checked { background: var(--ss-action); border-color: var(--ss-action); }
+.ss-switch:checked::before { inset-inline-start: 16px; background: var(--ss-on-action); }
+.ss-range { accent-color: var(--ss-action); min-width: 0; margin: 0; cursor: pointer; }
+:is(.ss-button, .ss-input, .ss-switch, .ss-range):focus-visible {
+  outline: 2px solid var(--ss-ring);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .ss-switch { appearance: auto; }
+  .ss-switch::before { display: none; }
+  .ss-button:is([aria-pressed="true"],[aria-expanded="true"]) { border-color: Highlight; }
+  .ss-button:disabled, .ss-input:disabled { color: GrayText; opacity: 1; }
+}

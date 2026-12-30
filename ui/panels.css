@@ -1,0 +1,46 @@
+/* Keep the slot in the page layout. Only its contents move. */
+.ss-panel,
+.ss-popover {
+  box-sizing: border-box;
+  padding: var(--ss-gap, 8px);
+  border: 1px solid var(--ss-line);
+  border-radius: var(--ss-radius-panel, 14px);
+  color: var(--ss-title);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow);
+  opacity: 0;
+  transition: opacity var(--ss-feedback, 145ms) ease-out, translate var(--ss-slide, 170ms) var(--ss-ease, ease-out);
+}
+
+.ss-panel {
+  width: var(--ss-panel-width, 200px);
+  max-width: 100%;
+  align-self: start;
+  translate: -9px 0;
+}
+
+.ss-panel[data-side="right"] { translate: 9px 0; }
+
+.ss-popover {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  margin: 0;
+  width: min(var(--ss-popover-width, 240px), 100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  translate: 0 -4px;
+}
+
+.ss-popover[data-above] { translate: 0 4px; }
+.ss-popover:focus-visible { outline: 2px solid var(--ss-ring); outline-offset: 2px; }
+
+:is(.ss-panel, .ss-popover)[data-ss-open] { opacity: 1; translate: 0 0; }
+:is(.ss-panel, .ss-popover)[hidden] { display: none; }
+:is(.ss-panel, .ss-popover)[inert] { pointer-events: none; }
+
+html[data-motion="reduced"] :is(.ss-panel, .ss-popover) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-panel, .ss-popover { transition: none; }
+}

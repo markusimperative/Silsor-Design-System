@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction checks · Silsor Design System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../ui/foundations.css">
+  <link rel="stylesheet" href="../ui/controls.css">
+  <link rel="stylesheet" href="../ui/segmented.css">
+  <link rel="stylesheet" href="../ui/panels.css">
+  <link rel="stylesheet" href="../ui/collection.css">
+  <style>
+    body { margin: 0; background: var(--ss-page); color: var(--ss-title); font: 15px/1.5 var(--ss-font); }
+    main { max-width: 640px; margin: 36px auto; padding: 0 16px; }
+    a { color: var(--ss-accent-ink); }
+    h1 { margin: 20px 0 4px; font: 400 30px var(--ss-reading); }
+    p { margin: 0 0 20px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 12px 0; display: grid; grid-template-columns: 58px 1fr; border-top: 1px solid var(--ss-line); }
+    strong { font-size: 13px; line-height: 22px; }
+    small { grid-column: 2; overflow-wrap: anywhere; }
+    [data-result="pass"] > strong, body[data-result="pass"] #status { color: light-dark(#16663d, #87dcad); }
+    [data-result="fail"] > strong, body[data-result="fail"] #status { color: light-dark(#a33122, #ffae99); }
+    #fixture { position: fixed; top: 10px; left: 10px; width: min(320px, 100vw - 20px); padding: 8px;
+      box-sizing: border-box; border-radius: 12px; background: var(--ss-surface); box-shadow: var(--ss-shadow); }
+    .slot { height: 66px; padding-top: 8px; }
+    .ss-collection { display: grid; gap: 8px; }
+  </style>
+  <script defer src="../ui/segmented.js"></script>
+  <script defer src="../ui/panels.js"></script>
+  <script defer src="../ui/collection.js"></script>
+  <script defer src="checks.js"></script>
+</head>
+<body>
+  <main>
+    <a href="../index.html">Design system</a>
+    <h1>Interaction checks</h1>
+    <p id="status" role="status">Running in this browser…</p>
+    <noscript>Enable JavaScript to run the checks.</noscript>
+    <ul id="results"></ul>
+    <a class="ss-button" href="index.html">Run again</a>
+  </main>
+  <div id="fixture">
+    <button type="button" class="ss-button" data-ss-toggle aria-controls="options" aria-expanded="false">Options</button>
+    <div class="ss-popover" id="options" role="dialog" aria-label="Options" hidden>
+      <button type="button" data-ss-close>Done</button>
+    </div>
+    <button type="button" class="ss-button" data-ss-toggle aria-controls="tools" aria-expanded="false">Tools</button>
+    <div class="slot">
+      <aside class="ss-panel" id="tools" aria-label="Tools" hidden>
+        <button type="button" data-ss-close>Close</button>
+      </aside>
+    </div>
+    <div class="ss-segmented" role="tablist" aria-label="Explore">
+      <button type="button" role="tab" id="pages-tab" aria-controls="pages" aria-selected="true">Pages</button>
+      <button type="button" role="tab" id="outline-tab" aria-controls="outline" aria-selected="false">Outline</button>
+    </div>
+    <div role="tabpanel" id="pages" aria-labelledby="pages-tab">Pages</div>
+    <div role="tabpanel" id="outline" aria-labelledby="outline-tab" hidden>Outline</div>
+    <div class="ss-segmented" id="size" role="group" aria-label="Size">
+      <button type="button" aria-pressed="true">Small</button>
+      <button type="button" aria-pressed="false" disabled>Medium</button>
+      <button type="button" aria-pressed="false">Large</button>
+    </div>
+    <div class="ss-collection" id="items">
+      <button type="button" data-key="a">A</button>
+      <button type="button" data-key="b">B</button>
+      <button type="button" data-key="c">C</button>
+    </div>
+  </div>
+</body>
+</html>

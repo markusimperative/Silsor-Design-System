@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-tone="system" data-accent="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silsor Design System</title>
+  <meta name="description" content="A small library of accessible controls and interruptible motion for document interfaces. Try the components, inspect the examples and reuse them offline.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ui/foundations.css">
+  <link rel="stylesheet" href="ui/controls.css">
+  <link rel="stylesheet" href="ui/segmented.css">
+  <link rel="stylesheet" href="ui/panels.css">
+  <link rel="stylesheet" href="ui/collection.css">
+  <link rel="stylesheet" href="catalogue/site.css">
+  <script defer src="ui/segmented.js"></script>
+  <script defer src="ui/panels.js"></script>
+  <script defer src="ui/collection.js"></script>
+  <script defer src="catalogue/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#segments">Skip to examples</a>
+  <header class="top">
+    <div>
+      <a class="brand" href="#segments">Silsor <span>Design system</span></a>
+      <span class="version">v1.0</span>
+      <button class="ss-button" type="button" data-style="quiet" data-ss-toggle aria-expanded="false" aria-controls="theme" aria-label="Appearance"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-6-4 3-3M5 19l3-3m0-8L5 5m11 11 3 3"/></svg><span>Appearance</span></button>
+      <div id="theme" role="dialog" aria-label="Appearance" class="ss-popover" hidden>
+        <div class="row"><strong>Appearance</strong><button class="ss-button" data-style="icon" data-ss-close aria-label="Close appearance"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+        <div id="tone" class="ss-segmented" role="group" aria-label="Theme">
+          <button type="button" aria-pressed="false">Light</button>
+          <button type="button" aria-pressed="false">Dark</button>
+          <button type="button" aria-pressed="true">System</button>
+        </div>
+        <fieldset><legend>Accent</legend>
+          <div class="swatches"><label class="swatch blue" title="Blue"><input type="radio" name="accent" value="blue" aria-label="Blue" checked><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label>
+          <label class="swatch violet" title="Violet"><input type="radio" name="accent" value="violet" aria-label="Violet"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label>
+          <label class="swatch rose" title="Rose"><input type="radio" name="accent" value="rose" aria-label="Rose"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label>
+          <label class="swatch amber" title="Amber"><input type="radio" name="accent" value="amber" aria-label="Amber"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label>
+          <label class="swatch green" title="Green"><input type="radio" name="accent" value="green" aria-label="Green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label>
+          <label class="swatch slate" title="Slate"><input type="radio" name="accent" value="slate" aria-label="Slate"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></label></div>
+        </fieldset>
+        <label class="row">Reduce motion <input id="motion" class="ss-switch" type="checkbox" role="switch"></label>
+      </div>
+      <a class="ss-button repo" href="https://github.com/markusimperative/Silsor-Design-System">GitHub <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    </div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Catalogue">
+      <h2>Components</h2>
+      <a href="#segments"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><rect x="5" y="9" width="6" height="6" rx="1"/></svg>Segmented control</a>
+      <a href="#controls"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/></svg>Buttons & inputs</a>
+      <a href="#panels"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M6 8h1m-1 4h1"/></svg>Panels & menus</a>
+      <a href="#collections"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Collections</a>
+      <h2>Foundations</h2>
+      <a href="#tokens"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V5h13v4M9.5 5v14m-3 0h6M15 13v-2h7v2m-3.5-2v8m-2 0h4"/></svg>Colour & type</a>
+      <a href="#movement"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c7 0 7-10 14-10m1 4 4-4-4-4M2 21c7 0 10-4 17-4"/></svg>Motion</a>
+      <h2>Resources</h2>
+      <a href="#start"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>Get started</a>
+      <a href="tests/index.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>Browser checks</a>
+    </nav>
+    <main>
+      <noscript>Enable JavaScript to try the interactive examples.</noscript>
+      <section id="segments">
+        <h1>Segmented control</h1>
+        <p>Drag the active label to change views or preview a setting. Release to choose or press Escape to cancel.</p>
+        <div class="stage workspace">
+          <div class="rail">
+            <div class="ss-segmented" role="tablist" aria-label="Document navigation">
+              <button type="button" role="tab" id="pages-tab" aria-controls="pages" aria-selected="true">Pages</button>
+              <button type="button" role="tab" id="outline-tab" aria-controls="outline" aria-selected="false" tabindex="-1">Navigation</button>
+            </div>
+            <div role="tabpanel" id="pages" aria-labelledby="pages-tab">
+              <button class="pick" data-page="1" aria-current="page"><div class="paper thumbnail" aria-hidden="true"><div class="print">
+              <div class="folio"><span>FIELD JOURNAL</span><span class="number">01 / 02</span></div>
+              <div class="headline">Coastal light</div>
+              <img src="catalogue/coast.svg" alt="">
+              <div class="lines"></div>
+            </div></div><span>Page 1</span></button>
+              <button class="pick" data-page="2"><div class="paper thumbnail" aria-hidden="true"><div class="print">
+              <div class="folio"><span>FIELD JOURNAL</span><span class="number">02 / 02</span></div>
+              <div class="headline">Inland trail</div>
+              <img src="catalogue/hills.svg" alt="">
+              <div class="lines"></div>
+            </div></div><span>Page 2</span></button>
+            </div>
+            <div role="tabpanel" id="outline" aria-labelledby="outline-tab" hidden>
+              <strong>Headings</strong>
+              <button class="pick" data-page="1" aria-current="page">Coastal light <span>1</span></button>
+              <button class="pick" data-page="2">Inland trail <span>2</span></button>
+            </div>
+          </div>
+          <div class="preview"><div class="paper" aria-hidden="true"><div class="print">
+              <div class="folio"><span>FIELD JOURNAL</span><span class="number">01 / 02</span></div>
+              <div class="headline">Coastal light</div>
+              <img src="catalogue/coast.svg" alt="">
+              <div class="lines"></div>
+            </div></div><span id="counter" aria-live="polite">Page 1 of 2</span></div>
+          <div class="settings">
+            <div class="row"><strong>Margins</strong><button type="button" class="ss-button" data-style="icon" id="resetMargins" aria-label="Reset margins" title="Reset margins"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
+            <div class="ss-segmented" id="margins" role="group" aria-label="Margins">
+              <button type="button" aria-pressed="false">Narrow</button>
+              <button type="button" aria-pressed="true">Normal</button>
+              <button type="button" aria-pressed="false">Wide</button>
+            </div>
+            <dl class="values"><dt>Top and bottom</dt><dd id="vertical">8%</dd><dt>Left and right</dt><dd id="horizontal">10%</dd></dl>
+          </div>
+        </div>
+        <div class="tips">
+          <div><h3>Switch a view</h3><p>Choose page 2 and switch to Navigation. The same page stays selected and the panel keeps its width.</p></div>
+          <div><h3>Preview a value</h3><p>The margin guide tracks the drag. Numbers update on release. Use the arrow keys, Home or End for precise changes.</p></div>
+        </div>
+        <div class="links"><details class="example-code" data-example="segments"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/segmented.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <section id="controls">
+        <h2>Buttons &amp; inputs</h2>
+        <p>Give the primary action one accent. Keep the rest quiet until they receive focus or a pointer.</p>
+        <div class="stage compact">
+          <form id="caption" class="card">
+            <label for="label">Caption</label>
+            <input id="label" class="ss-input" value="Coastal light" maxlength="24" required>
+            <label class="row" for="showCaption">Show caption <input class="ss-switch" id="showCaption" role="switch" type="checkbox" checked></label>
+            <label class="row" for="size">Text size <output id="sizeValue" for="size">16 px</output></label>
+            <input class="ss-range" type="range" id="size" min="12" max="24" value="16">
+            <div class="actions"><button type="reset" class="ss-button" data-style="quiet">Reset</button><button type="submit" class="ss-button" data-style="primary" disabled>Apply</button></div>
+          </form>
+          <figure><img src="catalogue/coast.svg" alt="Lighthouse above a rocky headland"><figcaption id="captionValue" aria-live="polite">Coastal light</figcaption></figure>
+        </div>
+        <div class="links"><details class="example-code" data-example="controls"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/controls.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <section id="panels">
+        <h2>Panels &amp; menus</h2>
+        <p>Open either side panel, then reverse direction before it settles. The middle stays still.</p>
+        <div class="stage panel-play">
+          <div class="toolbar">
+            <button type="button" class="ss-button" data-ss-toggle aria-expanded="true" aria-controls="leftPanel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M6 8h1m-1 4h1"/></svg> Pages</button>
+            <button type="button" class="ss-button" data-ss-toggle aria-haspopup="dialog" aria-controls="options" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/></svg> Options</button>
+            <div class="ss-popover" role="dialog" aria-label="Options" id="options" hidden>
+              <div class="row"><strong>Preview</strong><button type="button" class="ss-button" data-style="icon" aria-label="Close options" data-ss-close><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+              <label class="row">Show title <input type="checkbox" id="titleSwitch" class="ss-switch" role="switch" checked></label>
+            </div>
+            <button type="button" class="ss-button" data-ss-toggle aria-expanded="true" aria-controls="rightPanel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16M6 8h1m-1 4h1"/></svg> Edit</button>
+          </div>
+          <aside class="ss-panel" id="leftPanel" data-side="left" aria-label="Pages">
+            <strong>Pages</strong>
+            <button class="pick" data-image="coast" aria-current="page">Coastal light<span>1</span></button>
+            <button class="pick" data-image="hills">Inland trail<span>2</span></button>
+          </aside>
+          <figure><img src="catalogue/coast.svg" alt=""><figcaption>Coastal light</figcaption></figure>
+          <aside class="ss-panel" id="rightPanel" data-side="right" aria-label="Edit image">
+            <strong>Image</strong>
+            <label class="row" for="opacity">Opacity <output id="opacityValue">100%</output></label>
+            <input type="range" class="ss-range" id="opacity" min="0" max="100" value="100">
+          </aside>
+        </div>
+        <div class="links"><details class="example-code" data-example="panels"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/panels.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <section id="collections">
+        <h2>Collections</h2>
+        <p>Duplicate a page to see where the copy comes from. Remove a page to let its neighbours close the gap.</p>
+        <div class="stage">
+          <div class="collection-tools">
+            <div class="ss-segmented" role="group" aria-label="View" id="view">
+              <button type="button" aria-pressed="true">Grid</button>
+              <button type="button" aria-pressed="false">List</button>
+            </div>
+            <button type="button" class="ss-button" id="order">Reverse order</button>
+            <button type="button" class="ss-button" id="resetCollection"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg> Reset</button>
+          </div>
+          <div class="ss-collection" id="books"></div>
+          <div class="collection-note" role="status" id="message"></div>
+          <template id="book">
+            <article><img alt=""><strong></strong><div>
+              <button data-duplicate class="ss-button" data-style="icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg></button>
+              <button data-remove class="ss-button" data-style="icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+            </div></article>
+          </template>
+        </div>
+        <div class="links"><details class="example-code" data-example="collections"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/collection.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <section id="tokens">
+        <h2>Colour &amp; type</h2>
+        <p>Choose an accent. Colours follow their purpose across every example. Change the theme in Appearance.</p>
+        <div class="palette" role="group" aria-label="Select accent"><button class="blue" aria-pressed="true" data-colour="blue"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Blue</button>
+          <button class="violet" aria-pressed="false" data-colour="violet"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Violet</button>
+          <button class="rose" aria-pressed="false" data-colour="rose"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Rose</button>
+          <button class="amber" aria-pressed="false" data-colour="amber"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Amber</button>
+          <button class="green" aria-pressed="false" data-colour="green"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Green</button>
+          <button class="slate" aria-pressed="false" data-colour="slate"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg></span>Slate</button></div>
+        <dl class="type-spec">
+          <dt>Interface</dt><dd>One place to create</dd>
+          <dt>Reading</dt><dd>One place to create</dd>
+          <dt>Values</dt><dd>01 / 12 &nbsp; 100% &nbsp; 200 px</dd>
+        </dl>
+        <div class="links"><details class="example-code" data-example="tokens"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/docs/controls.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <section id="movement">
+        <h2>Motion</h2>
+        <p>Keep landmarks still. Start a reversal where the previous movement stopped. Give each action a visible outcome even when motion is reduced.</p>
+        <div class="motion-list">
+          <a href="#controls">Feedback <span>145 ms</span></a>
+          <a href="#panels">Panel slide <span>170 ms</span></a>
+          <a href="#segments">Sliding choice <span>Travel distance</span></a>
+          <a href="#collections">Rearrangement <span>Exit, move, enter</span></a>
+        </div>
+        <a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/PRINCIPLES.md">Interaction principles <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      </section>
+      <section id="start">
+        <h2>Get started</h2>
+        <p>Copy the <code>ui/</code> folder and the MIT license. Load the foundations first and include the styles and scripts for the controls you need. Open the examples offline or use your own web server.</p>
+        <div class="links"><details class="example-code" data-example="start"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> View code</summary>
+          <div class="sample"><pre><code></code></pre><button type="button" class="ss-button" data-copy>Copy</button></div>
+        </details><a class="doc" href="https://github.com/markusimperative/Silsor-Design-System/blob/main/README.md">Usage guide <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+      </section>
+      <footer>MIT · 2026 markusimperative <a href="LICENSE">License</a></footer>
+    </main>
+  </div>
+</body>
+</html>

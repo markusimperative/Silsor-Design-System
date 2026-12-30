@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 264" role="img" aria-label="Winding path across a green valley in the morning">
+<rect width="360" height="264" fill="#bcd7d0"/>
+<path fill="#ebdfbb" d="M0 36q200 40 360 11v135H0Z"/>
+<circle cx="105" cy="91" r="56" fill="#fff7c6"/>
+<path fill="#97ad86" d="m0 134 147-60 37 2 47-17 59 20 70-35v156L0 213Z"/>
+<path fill="#4a8274" d="m0 57 53 24 32 4 68 19 94 18 113 11v95H0Z"/>
+<path fill="#24584d" d="M360 74q-71 14-148 45T0 197v67h360Z"/>
+<path fill="#9dbb61" d="M0 120q77-7 173 28t187 53v63H0Z"/>
+<path fill="#f5ba66" d="M82 264q18-56 104-53c101 4 33-15-27-33-97-29-39-40 24-53-43 14-85 25-6 44 123 31 121 56 30 57-48 1-65 27-66 38Z"/>
+<path fill="#0d4044" d="M0 168q61 19 121 22L0 225Zm360-7-51 35-71 42-71 26h193Z"/>
+<path fill="#163d36" d="m46 175 19-89 14 92Zm39-11 11-61 13 64Zm172-40 12-67 13 72Zm41 21 9-43 10 44Z"/>
+</svg>

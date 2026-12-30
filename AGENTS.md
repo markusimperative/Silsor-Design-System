@@ -1,0 +1,26 @@
+# Working on the Silsor Design System
+
+Start with [PRINCIPLES.md](PRINCIPLES.md) and the component table in [README.md](README.md). Read [DECISIONS.md](DECISIONS.md) for the reasoning behind an existing interaction.
+
+## Choose a place to edit
+
+- Shared colours, typography, spacing and durations live in `ui/foundations.css`. Components use role-based `--ss-*` properties.
+- Native controls use `ui/controls.css`. The segmented, panels and collection modules each have a script and a stylesheet. See the matching file in `docs/` for the markup and interaction contract.
+- The working catalogue lives in `index.html` and `catalogue/`. Include each control directly from `ui/`. Keep application-specific state in examples.
+- The examples run from disk using relative URLs. Retain the zero-install workflow. Use plain scripts and the shared `window.Silsor` namespace. Avoid a new dependency for a single control.
+
+## Change checklist
+
+1. Identify the nearest existing pattern. State the expected behaviour for activation, interruption, cancellation and reduced motion.
+2. Preserve public names, roles, keyboard paths, focus and stable dimensions. Use unique IDs. Avoid creating a second state store when a native control already owns the value.
+3. Edit the implementation, example, usage guide and focused test together. Document any change that requires consumers to update their markup.
+4. Open `tests/index.html` in a browser. Wait for `document.body.dataset.result` to equal `pass` or `fail`. Inspect any failed row. Run the [manual checks](docs/motion.md#manual-checks), including at 390 px and desktop widths. Report what you actually tested.
+5. Check `git diff --check` and review new files. The full tree and its history are public. Use original synthetic examples. Exclude credentials, local paths, private repositories, real documents, brand assets and generated application bundles.
+
+## Example request
+
+“Add a third tab to the panel demonstration. Reuse the segmented control. Preserve the active page and the panel width when switching by click, drag or keyboard. Verify focus, Escape during drag and reduced motion. Update the example and its check.”
+
+## Releases
+
+Read [CHANGELOG.md](CHANGELOG.md) for the current public version. Pin dependencies on this library to a reviewed tag in consuming projects. Publishing a release and updating a consuming application are separate operations.

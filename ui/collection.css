@@ -1,0 +1,23 @@
+/* Keep temporary effects in the same scrolling and stacking context as the items. */
+.ss-collection {
+  position: relative;
+  isolation: isolate;
+}
+
+.ss-collection > .ss-departure,
+.ss-collection > .ss-division {
+  position: absolute !important;
+  inset: auto;
+  margin: 0 !important;
+  box-sizing: border-box;
+  pointer-events: none;
+  user-select: none;
+  transition: none;
+  animation: none;
+}
+
+.ss-collection > .ss-division {
+  z-index: -1;
+  background: var(--ss-surface, Canvas);
+  border-radius: 12px;
+}
